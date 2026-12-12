@@ -1,0 +1,11 @@
+status: 200
+X-Pulse-Min-Cell-Size: 0
+X-Pulse-Suppressed-Pageviews: 0
+X-Pulse-Suppressed-Rows: 0
+
+path,pageviews
+/home,6
+/pricing,3
+/signup,3
+/blog,2
+/about,1

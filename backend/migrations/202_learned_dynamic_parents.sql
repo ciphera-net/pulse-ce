@@ -1,0 +1,26 @@
+-- 202_learned_dynamic_parents.sql — cardinality-based path grouping (PULSE-128).
+--
+-- Design: an internal note §3.1
+-- (ruling PULSE-28, option (c) — cardinality-based grouping, not a shape
+-- heuristic). Background: an internal note
+--
+-- A list of {template, learned_at, children, share}: parents the hourly
+-- internal/pathcardinality job has learned hold mostly opaque ids as
+-- children (>=10 identifier-like children AND they are >=80% of the
+-- parent's distinct children, over the trailing 30 days of pageviews).
+-- template is the parent already in GROUPED form ("/sites/:id/visitors"),
+-- so learning composes with the existing shape rules in
+-- internal/pagerules.AutoGroup rather than needing its own pattern engine.
+--
+-- NOT NULL + DEFAULT '[]'::jsonb is safe to add in place, same reasoning as
+-- migration 169 (visitor_views_enabled): Postgres 11+ stores the default in
+-- the catalogue rather than rewriting the table, so this does not take a
+-- long lock on sites' much smaller sibling `events`.
+--
+-- Never un-learn (design §3.1): the job only ever APPENDS to this array.
+-- Nothing in this migration or the application code removes an entry — a
+-- parent that once held ids keeps grouping forever, because flapping would
+-- split a page's history in the Pages table across two different stored
+-- paths.
+
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS learned_dynamic_parents JSONB NOT NULL DEFAULT '[]'::jsonb;

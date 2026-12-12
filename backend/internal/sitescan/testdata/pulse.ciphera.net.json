@@ -1,0 +1,384 @@
+{
+ "page": {
+  "status": 200,
+  "ms": 547,
+  "error": null,
+  "finalUrl": "https://pulse.ciphera.net/"
+ },
+ "requests": [
+  {
+   "host": "pulse.ciphera.net",
+   "path": "/",
+   "type": "Document",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/media/22a5144ee8d83bca-s.p.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/media/bb3ef058b751a6ad-s.p.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/overhaul/demo-poster-v4.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/css/3a7921629a531954.css",
+   "type": "Stylesheet",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/css/e77f1fde1fd443a5.css",
+   "type": "Stylesheet",
+   "scheme": "https"
+  },
+  {
+   "host": "js.ciphera.net",
+   "path": "/script.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/icons/brands/google.svg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/icons/brands/instagram.svg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/icons/brands/openai.svg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "pulse.ciphera.net",
+   "path": "/api/favicon",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/chatgpt-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/claude-v1.svg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/mcpregistry-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/glama-v1.svg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/mcpso-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/cursor-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/vscode-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/mistral-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/connect/copilotstudio-v1.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/pulse/pulse_icon_no_margins.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/website/blog/tools/_676f6f676c652d616e616c7974696373.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/webpack-ff80a46c316bdc6b.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/4bd1b696-8cd12253b448cc13.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/3794-39f2d5bb0d40336b.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/main-app-97637f0596843283.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/2746-b6c4e27cda1ab53d.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/1291-ba546299486a7c01.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/8500-9bd3e39d538d3d06.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/3698-8f3d31f399527cd9.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/802-110c1d7aa15d2eb2.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/9549-aeea955ae3a24d6b.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/4365-696925f5a1d6630c.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/4956-7e0e08f60d92f305.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/3928-590f91521b7c2664.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/4994-aaf39c6f400d80c6.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/4599-d03570862a4bfba8.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/58-8d61de7f71391fc6.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/1189-c9db53155663a8cd.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/4832-4201b68a9cacde27.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/app/page-2a6e5c9ed72ec3cc.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/2285-ce034bc98f0e4890.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/9917-8027843d9ec537b5.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/328-cc8b6d44317cf046.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/5382-af8f2ced429131e4.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/app/%5B...slug%5D/page-1308a1578593683e.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/8437-a99bc353990c8d42.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/396-94086d9b570aab10.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/9791-19c7890a6850990f.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/6713-35302a97f756380f.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "app-static.example.invalid",
+   "path": "/pulse-website/_next/static/chunks/app/layout-483062cd2ca9b6ef.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/website/blog/tools/_706c61757369626c65.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/website/blog/tools/_6d61746f6d6f.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/website/blog/tools/_666174686f6d.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/website/blog/tools/_73696d706c652d616e616c7974696373.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "cdn.ciphera.net",
+   "path": "/website/blog/tools/_756d616d69.png",
+   "type": "Image",
+   "scheme": "https"
+  }
+ ],
+ "requestsDropped": 0,
+ "cookies": [],
+ "cookiesDropped": 0,
+ "globals": {
+  "dataLayer": false,
+  "gtag": false,
+  "ga": false,
+  "google_tag_manager": false,
+  "_paq": false,
+  "Matomo": false,
+  "plausible": false,
+  "fathom": false,
+  "sa_event": false,
+  "umami": false,
+  "pirsch": false,
+  "goatcounter": false,
+  "rybbit": false,
+  "swetrix": false,
+  "posthog": false,
+  "mixpanel": false,
+  "amplitude": false,
+  "heap": false,
+  "hj": false,
+  "clarity": false,
+  "_satellite": false,
+  "s_gi": false,
+  "ym": false,
+  "fbq": false,
+  "ttq": false,
+  "lintrk": false,
+  "twq": false,
+  "pintrk": false,
+  "snaptr": false,
+  "_hsq": false,
+  "pulse": false,
+  "pulseConfig": false
+ },
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.36 Safari/537.36 PulseSiteScanner/1.0 (+https://pulse.ciphera.net/tools/cookie-scanner)"
+}

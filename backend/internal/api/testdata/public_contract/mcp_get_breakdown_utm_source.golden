@@ -1,0 +1,3 @@
+status: 200
+
+{"site_id":"{{site}}","dimension":"utm_source","range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"filters":[],"rows":[{"value":"news","source":"visitor-supplied","visitors":3,"pageviews":4},{"value":"tw","source":"visitor-supplied","visitors":1,"pageviews":2}]}

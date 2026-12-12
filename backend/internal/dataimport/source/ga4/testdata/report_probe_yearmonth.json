@@ -1,0 +1,96 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "yearMonth"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "sessions",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "screenPageViews",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "202601"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "40"
+    },
+    {
+     "value": "90"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "202602"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "55"
+    },
+    {
+     "value": "120"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "202603"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "12"
+    },
+    {
+     "value": "30"
+    }
+   ]
+  }
+ ],
+ "rowCount": 3,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "propertyQuota": {
+  "tokensPerDay": {
+   "consumed": 1000,
+   "remaining": 199000
+  },
+  "tokensPerHour": {
+   "consumed": 2000,
+   "remaining": 38000
+  },
+  "concurrentRequests": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "serverErrorsPerProjectPerHour": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "potentiallyThresholdedRequestsPerHour": {
+   "consumed": 0,
+   "remaining": 120
+  },
+  "tokensPerProjectPerHour": {
+   "consumed": 500,
+   "remaining": 13500
+  }
+ },
+ "kind": "analyticsData#runReport"
+}

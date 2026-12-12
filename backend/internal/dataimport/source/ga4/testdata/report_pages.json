@@ -1,0 +1,183 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "date"
+  },
+  {
+   "name": "hostName"
+  },
+  {
+   "name": "pagePath"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "screenPageViews",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "totalUsers",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "site.example"
+    },
+    {
+     "value": "/"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "2"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "www.site.example"
+    },
+    {
+     "value": "/"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "3"
+    },
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "www.site.example"
+    },
+    {
+     "value": "/pricing"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "2"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "www.site.example"
+    },
+    {
+     "value": "(not set)"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "www.site.example"
+    },
+    {
+     "value": "/blog/"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "10"
+    },
+    {
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260107"
+    },
+    {
+     "value": "www.site.example"
+    },
+    {
+     "value": "/"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "20"
+    },
+    {
+     "value": "7"
+    }
+   ]
+  }
+ ],
+ "rowCount": 6,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "propertyQuota": {
+  "tokensPerDay": {
+   "consumed": 1000,
+   "remaining": 199000
+  },
+  "tokensPerHour": {
+   "consumed": 2000,
+   "remaining": 38000
+  },
+  "concurrentRequests": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "serverErrorsPerProjectPerHour": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "potentiallyThresholdedRequestsPerHour": {
+   "consumed": 0,
+   "remaining": 120
+  },
+  "tokensPerProjectPerHour": {
+   "consumed": 500,
+   "remaining": 13500
+  }
+ },
+ "kind": "analyticsData#runReport"
+}

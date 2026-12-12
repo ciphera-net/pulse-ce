@@ -1,0 +1,613 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* * Semantic colors */
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+
+    /* * Chart colors */
+    --chart-1: #FD5E0F;
+    --chart-2: #60a5fa;
+    --chart-3: #4ade80;
+    --chart-4: #c084fc;
+    --chart-5: #fbbf24;
+    --chart-grid: #262626;
+    --chart-axis: #737373;
+
+    /* * visx area chart tokens (dark-only) */
+    --chart-background: #0a0a0a;
+    --chart-foreground: #404040;
+    --chart-foreground-muted: #a3a3a3;
+    --chart-line-primary: #FD5E0F;
+    --chart-line-secondary: #737373;
+    --chart-crosshair: #404040;
+    --chart-label: #a3a3a3;
+    --chart-marker-background: #262626;
+    --chart-marker-border: #404040;
+    --chart-marker-foreground: #fafafa;
+
+    /* * shadcn-compatible semantic tokens (dark-only).
+     * * Values are the ESTATE'S canonical sheet — identical to
+     * * ciphera-website's :root block and the Facet tokens (fg #f4f4f4,
+     * * muted #8a8a8a). Pulse drifted (fg 250, muted-fg 163, white-on-primary)
+     * * until 06-08-2026; do not re-diverge — grey mismatches in shared
+     * * chrome (header dropdowns) is how the drift was caught. */
+    --background: 10 10 10;
+    --foreground: 244 244 244;
+    --card: 15 15 15;
+    --card-foreground: 244 244 244;
+    --popover: 15 15 15;
+    --popover-foreground: 244 244 244;
+    --primary: 253 94 15;
+    --primary-foreground: 10 10 10;
+    --secondary: 20 20 20;
+    --secondary-foreground: 244 244 244;
+    --accent: 26 26 26;
+    --accent-foreground: 244 244 244;
+    --destructive: 248 131 107;
+    --destructive-foreground: 10 10 10;
+    --muted: 20 20 20;
+    --muted-foreground: 138 138 138;
+    --border: 28 28 28;
+    --input: 36 36 36;
+    --ring: 253 94 15;
+
+
+    /* * Exact-value tokens for greys that match no ramp step (PULSE-31). Each dark
+     * * value IS the literal it replaced, so dark is unchanged; see the light blocks. */
+    --instrument-ink: 179 177 173; /* axis and strip labels shared by the instrument charts (was #b3b1ad) */
+    --funnel-grid: 26 26 26; /* funnel gridlines (#1a1a1a) */
+    --funnel-baseline: 43 43 43; /* funnel baseline (#2b2b2b) */
+    --funnel-dim: 102 102 102; /* funnel dimmed labels (#666666) */
+    --pager-active: 32 32 32; /* card pager active page (#202020) */
+    --pager-active-line: 46 46 46; /* card pager active border (#2e2e2e) */
+    --takeover-bg: 5 5 5; /* session takeover page (#050505) */
+    --takeover-panel: 13 13 14; /* session takeover brand panel (#0d0d0e) */
+    --takeover-panel-line: 28 28 31; /* session takeover panel border (#1c1c1f) */
+    --takeover-rule: 34 34 38; /* session takeover rules and progress track (#222226) */
+    --takeover-button: 22 22 24; /* session takeover secondary button (#161618) */
+    --takeover-button-hover: 29 29 32; /* its hover (#1d1d20) */
+    --whats-new-shot-line: rgb(255 255 255 / 0.1); /* What's new: the docs screenshot's hairline */
+    --whats-new-shot-shadow: 0 18px 40px rgb(0 0 0 / 0.45); /* and its shadow */
+    --journeys-hover: 255 211 182; /* Journeys: the pointer's journey, pale (#ffd3b6; the pressed journey's until 30-11-2026) */
+    /* * A dashboard block's fill (the new dashboard frame, 14-11-2026): how much of --card it keeps over the flat page.
+     * * The light blocks carry their own. The toolbar's band and every pop-up are solid since 10-12-2026 (R54). */
+    --glass-block: 0.55;
+
+    /* * Motion tokens (Phase 1 — premium UI pass) */
+    --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --duration-slow: 400ms;
+    --duration-gentle: 600ms;
+  }
+
+  /* * Light palette, Pulse's half (PULSE-31, pick "Canvas", D4). Facet's
+   * * facet.css carries the shadcn half (--background, --card, …); this adds the
+   * * app's own chart tokens (the themed ramps live in styles/themeRamp.ts). Values
+   * * are the approved options round's (the mock remapped each computed dark
+   * * colour per property). Brand fills (--chart-1, --chart-line-
+   * * primary) are unchanged.
+   * * 🔴 The two blocks MUST stay identical — styles/__tests__ enforces it. */
+  :root.light {
+    --chart-grid: #ececec;
+    --chart-axis: #696969;
+    --chart-background: #ffffff;
+    --chart-foreground: #c9c9c9;
+    --chart-foreground-muted: #525252;
+    --chart-line-secondary: #9a9a9a;
+    --chart-crosshair: #c9c9c9;
+    --chart-label: #525252;
+    --chart-marker-background: #ffffff;
+    --chart-marker-border: #c9c9c9;
+    --chart-marker-foreground: #0a0a0a;
+    --instrument-ink: 82 82 82;
+    --funnel-grid: 236 236 236;
+    --funnel-baseline: 214 214 214;
+    --funnel-dim: 150 150 150;
+    --pager-active: 234 234 234;
+    --pager-active-line: 214 214 214;
+    --takeover-bg: 244 244 244;
+    --takeover-panel: 255 255 255;
+    --takeover-panel-line: 226 226 226;
+    --takeover-rule: 226 226 226;
+    --takeover-button: 240 240 240;
+    --takeover-button-hover: 232 232 232;
+    --whats-new-shot-line: rgb(0 0 0 / 0.14);
+    --whats-new-shot-shadow: 0 14px 32px rgb(0 0 0 / 0.22);
+    --journeys-hover: 185 60 6; /* the same shade moved toward this theme's ink: deep (#b93c06) */
+    --glass-block: 0.7;
+  }
+  @media (prefers-color-scheme: light) {
+    :root.theme-system {
+      --chart-grid: #ececec;
+      --chart-axis: #696969;
+      --chart-background: #ffffff;
+      --chart-foreground: #c9c9c9;
+      --chart-foreground-muted: #525252;
+      --chart-line-secondary: #9a9a9a;
+      --chart-crosshair: #c9c9c9;
+      --chart-label: #525252;
+      --chart-marker-background: #ffffff;
+      --chart-marker-border: #c9c9c9;
+      --chart-marker-foreground: #0a0a0a;
+      --instrument-ink: 82 82 82;
+      --funnel-grid: 236 236 236;
+      --funnel-baseline: 214 214 214;
+      --funnel-dim: 150 150 150;
+      --pager-active: 234 234 234;
+      --pager-active-line: 214 214 214;
+      --takeover-bg: 244 244 244;
+      --takeover-panel: 255 255 255;
+      --takeover-panel-line: 226 226 226;
+      --takeover-rule: 226 226 226;
+      --takeover-button: 240 240 240;
+      --takeover-button-hover: 232 232 232;
+      --whats-new-shot-line: rgb(0 0 0 / 0.14);
+      --whats-new-shot-shadow: 0 14px 32px rgb(0 0 0 / 0.22);
+      --journeys-hover: 185 60 6; /* the same shade moved toward this theme's ink: deep (#b93c06) */
+      --glass-block: 0.7;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /*
+   * iOS Safari auto-zoom guard.
+   *
+   * When a text field's computed font-size is below 16px, iOS Safari zooms the
+   * whole viewport on focus and does NOT zoom back out. Every form in the app
+   * uses Tailwind's `text-sm` (14px), so tapping any input — the login email,
+   * the contact form, site settings, the funnel builder, the UTM tool — yanked
+   * the page to a magnified, horizontally-scrolled state the visitor then had
+   * to pinch out of.
+   *
+   * 16px below the md breakpoint only. Desktop keeps 14px exactly, so no
+   * >=768px rendering changes. Fields opt out with `.allow-small-text` if a
+   * genuinely dense control ever needs it.
+   */
+  @media (max-width: 767px) {
+    input:not([type='checkbox']):not([type='radio']):not(.allow-small-text),
+    select:not(.allow-small-text),
+    textarea:not(.allow-small-text) {
+      font-size: 16px;
+    }
+  }
+
+  /*
+   * The page's main region is a focus TARGET, never a control. The skip link lands on it, and focus is put there
+   * when a view is replaced under the reader; it is not in the tab order (tabindex="-1"). A click on empty page
+   * leaves focus on it too, and the next key press, a keyboard shortcut for one, then made the browser draw its
+   * own focus ring around the whole page (measured 16-11-2026 in Chromium: `outline: auto 1px rgb(0, 95, 204)`
+   * the moment :focus-visible matched). A region nobody can act on draws no ring. Every control inside it keeps
+   * its own, and the skip link still moves focus here.
+   */
+  main#main-content:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* * Sharp surfaces (Facet) — flat, border-driven. No glass/backdrop-blur. */
+  .glass-surface {
+    @apply bg-card border border-border;
+  }
+  .glass-overlay {
+    @apply bg-card border border-border;
+  }
+
+  /* * Interactive row — shared hover/active/focus treatment for list rows
+   * (Phase 5 — premium UI pass) */
+  .interactive-row {
+    @apply hover:bg-white/[0.03] active:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset transition-colors duration-fast ease-apple;
+  }
+
+  /* * What's new (components/whats-new/WhatsNewButton.tsx): the docs screenshot's hairline and shadow follow the
+   * theme (a light line on dark, a dark one on light, or its edge disappears); the button's dot keeps a soft ring of
+   * brand orange in both. */
+  .whats-new-shot {
+    outline: 1px solid var(--whats-new-shot-line);
+    box-shadow: var(--whats-new-shot-shadow);
+  }
+  .whats-new-halo {
+    box-shadow: 0 0 0 3px rgb(253 94 15 / 0.18);
+  }
+
+  /* * Glass (the new dashboard frame, 14-11-2026): the marketing header's three recipes on the app's own tokens.
+   * The hairline is the ink at low alpha (--white is 255 in dark and 10 in light). `.glass-surface` and
+   * `.glass-overlay` above are the old flat surfaces and are not these.
+   *
+   * 🔴 NO LIVE BLUR ANYWHERE (rulings R53 and R54, 09/10-12-2026). Every glass surface of the app is drawn solid:
+   * its own colour, fully opaque, and no `backdrop-filter`. On macOS in Low Power Mode the browser presents frames
+   * differently where the page's movement starts and stops, and every live blur flickered there: the toolbar's band
+   * (R64, 15-11-2026, when the blocks lost theirs), then the pop-ups, menus and tooltips (09-12-2026). A test page
+   * in one browser on battery showed today's blur and a lighter one both flickering and only a surface with
+   * no blur holding still (an internal note). A headless browser never shows it, so a test
+   * holds the rule instead: lib/ui/__tests__/no-live-blur.test.ts fails on any backdrop filter in the app's code,
+   * and on a blur of Facet's that this sheet does not switch off.
+   *
+   * A BLOCK carries its fill on ::before, never on itself: a filter on the block would make it the containing block
+   * of every fixed descendant. The pseudo-element is not, for the block's content. Its fill lets the flat page
+   * through (--glass-block), which draws the same at rest and in motion: there is no blur behind it. */
+  .glass-block {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: rgb(var(--card) / var(--glass-block));
+  }
+  /* * The band behind a toolbar that stays at the top while the page moves under it: the page's own colour, solid
+   * (R54), so the page passes under it instead of through it. */
+  .glass-band {
+    background-color: rgb(var(--background));
+    border-bottom: 1px solid rgb(var(--white) / 0.06);
+  }
+  /* * A list that scrolls INSIDE a box of a fixed height: the Filter menu's list (components/dashboard/filter/search/
+   * SearchFilter). A thin bar in the ink's colour, and the page under it does not take over the scroll at either end.
+   * #1034 deleted it with the Events block's list, its first user, and the Filter menu's rows ran out of the menu over
+   * the page (16-11-2026); components/dashboard/__tests__/frame-scroll.test.ts holds it while anything uses it. */
+  .frame-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--white) / 0.18) transparent;
+  }
+  /* * A pop-up or a menu, drawn outside the blocks (a portal): the popover colour, solid (R54).
+   *
+   * The second selector is the INFO pop-up (Facet's InfoTip, which components/dashboard/MetricInfoTip.tsx places
+   * for the whole app, 15-11-2026). One declaration for both, so an info pop-up and a menu cannot drift apart.
+   * `html:root` is there for its weight alone, and matches every page: it beats the fill and the border colour
+   * Facet gives its panel (one utility class each), which come later in the sheet. Until 15-11-2026 these rules
+   * were switched on by the new look's class on <html>, `html.new-dashboard`, which weighed the same. */
+  .glass-panel,
+  html:root .info-tip-panel,
+  html:root .tooltip-panel {
+    background-color: rgb(var(--popover));
+  }
+  /* * The small tooltip (Facet's Tooltip: an exact number under a rounded one, a control's name, a page's name
+   * beside the folded sidebar) is the third selector above, and takes the same hairline and shadow as the info
+   * pop-up below. Its four call sites mark it (lib/ui/popupSurface.ts), and a test finds a fifth that does not. */
+  html:root .tooltip-panel {
+    border-color: rgb(var(--white) / 0.08);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+  /* * A tooltip or an info pop-up of Facet's that the app has NOT marked. Facet draws those two dark in every
+   * theme (`.facet-glass-dark`: a fixed dark fill under its fixed light grey text), because its own greys do not
+   * follow the theme. Pulse's greys do, so on the light page an unmarked one would be a dark panel under dark text.
+   * This gives it the theme's fill and hairline, as the marked ones above have; the shadow is Facet's own, the same
+   * value. */
+  html:root .facet-glass-dark {
+    background-color: rgb(var(--popover));
+    border-color: rgb(var(--white) / 0.08);
+  }
+  /* * Facet's other pop-ups, in the popover colour and fully opaque (R54): `.facet-glass` on a Select's list, the
+   * account menu, the switcher, a toast; `.facet-glass-layer` on a Modal, the settings dialog and the phone drawer,
+   * its fill on ::before. Facet 0.25.10 draws them so itself and with no blur; this rule stays so that a background
+   * utility the app passes to one of them cannot make it see-through again (`html:root` outweighs a utility, which
+   * loads after Facet's sheet). lib/ui/__tests__/no-live-blur.test.ts fails when a Facet release blurs again. */
+  html:root .facet-glass,
+  html:root .facet-glass-layer::before {
+    background-color: rgb(var(--popover));
+  }
+  /* * Its hairline: the ink at 8%, which a menu gets from lib/dashboard/frame.tsx (`panelSurface`). And a menu's
+   * shadow (Tailwind's shadow-lg, to the value): Facet's own is drawn for a solid panel on a dark page, half
+   * black over 25 px, and it dims the page around a panel that is meant to let the page through. */
+  html:root .info-tip-panel {
+    border-color: rgb(var(--white) / 0.08);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    /* A pop-up pinned from the keyboard takes the focus on its own box (so a screen reader starts reading it),
+     * and the browser then rings the whole box in its own blue. The box is not a control: the open pop-up is the
+     * change to see, and the link inside it keeps its own ring. */
+    outline: none;
+    /* The parts below bring their own padding (Header). */
+    padding: 0;
+  }
+  /* * The info pop-up's shape in the new look: HEADER (ruled 15-11-2026, of four shown). The name in a strip of
+   * its own, the sentence under it, the link in a strip at the foot, each strip ruled off with the panel's own
+   * hairline. Facet's InfoTip draws its parts as the panel's direct children: the name (its only bold line), the
+   * sentence (a bare div), an example where there is one (the bordered inset), the link. These rules lay them
+   * out and change nothing inside them. components/dashboard/__tests__/info-tip-glass.test.tsx renders the real
+   * component and fails if a part stops matching, which is how a Facet update that moves one would show. */
+  html:root .info-tip-panel > .font-semibold {
+    margin: 0;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgb(var(--white) / 0.08);
+  }
+  html:root .info-tip-panel > div:not([class]) {
+    padding: 10px 12px;
+  }
+  html:root .info-tip-panel > div.border {
+    margin: 0 12px 10px;
+  }
+  html:root .info-tip-panel > a {
+    margin: 0;
+    padding: 8px 12px;
+    justify-content: flex-end;
+    border-top: 1px solid rgb(var(--white) / 0.08);
+  }
+  /* * The info ICON in the new look: a FINE CIRCLE (ruled 15-11-2026, of eleven shown). Facet draws a bold circled
+   * i of 14 px. Here the same button draws a circle of 16 px in a 1 px line with a fine i: its own icon is
+   * hidden and ::before carries the drawing as a mask over the button's colour, so rest, hover, focus and open
+   * stay Facet's (gray, orange under the pointer). The drawing, 16 units square:
+   *   <circle cx='8' cy='8' r='6.5' fill='none' stroke='black' stroke-width='1'/>   the circle
+   *   <circle cx='8' cy='5.1' r='0.85'/>                                            the dot of the i
+   *   <rect x='7.4' y='7' width='1.2' height='4.3'/>                                its stem
+   * The class is the app's own (components/dashboard/MetricInfoTip.tsx puts it on every info icon). */
+  html:root .info-tip-glyph {
+    --info-glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'6.5'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'8'%20cy%3D'5.1'%20r%3D'0.85'%2F%3E%3Crect%20x%3D'7.4'%20y%3D'7'%20width%3D'1.2'%20height%3D'4.3'%2F%3E%3C%2Fsvg%3E");
+  }
+  html:root .info-tip-glyph > svg {
+    display: none;
+  }
+  html:root .info-tip-glyph::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--info-glyph) center / contain no-repeat;
+    mask: var(--info-glyph) center / contain no-repeat;
+  }
+
+  /* * The skeleton's dither (15-11-2026, every reader's since that evening). lib/skeleton/dither.ts holds what it
+   * is made of. `html:root` gives these rules the weight they need over a piece's own gray fill (`bg-neutral-800`,
+   * a utility class that comes later in the sheet), as the new look's class on <html> did until then.
+   *
+   * A bar (`.skeleton`, on every piece of components/skeletons.tsx): its ground is the ink at 6% and ::before
+   * lays the still pattern over it: the ink at 22%, cut
+   * to the shade glyphs by a mask (--skeleton-dither, a tiled picture the Tailwind config emits). The ink is a
+   * token, so both themes get their own. The orange band is a canvas the page adds inside the bar
+   * (lib/skeleton/band.ts); a bar looks finished without it. */
+  html:root .skeleton {
+    overflow: hidden;
+    background-color: rgb(var(--neutral-400) / 0.06);
+  }
+  /* The pattern and the band are placed against the bar. A bar that is already placed some other way keeps it. */
+  html:root .skeleton:not(.absolute):not(.fixed):not(.sticky) {
+    position: relative;
+  }
+  html:root .skeleton::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: rgb(var(--neutral-400) / 0.22);
+    -webkit-mask: var(--skeleton-dither) 0 0 / var(--skeleton-dither-size) repeat;
+    mask: var(--skeleton-dither) 0 0 / var(--skeleton-dither-size) repeat;
+  }
+  html:root .skeleton > canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+  /* A piece that pulses stands still: the band is its motion. */
+  html:root .skeleton.animate-pulse,
+  html:root .skeleton-still {
+    animation: none;
+  }
+}
+
+@layer utilities {
+  /* * 3D Transform Utilities - Pulse-specific */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .rotate-x-12 {
+    transform: rotateX(12deg);
+  }
+  
+  .rotate-x-0 {
+    transform: rotateX(0deg);
+  }
+  
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* * Thin subtle scrollbar */
+  * {
+    scrollbar-width: thin;
+    /* * Facet's per-theme variables (facet.css), not raw white, which is
+     * * invisible on a light page. */
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 0;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  /* * Scrollbar hide - for horizontal scroll navs */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* * Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 150ms ease-out;
+  }
+
+  /* * Skeleton → content crossfade (Phase 2 — premium UI pass) */
+  @keyframes skeletonFade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-skeleton-fade {
+    animation: skeletonFade var(--duration-base) var(--ease-apple);
+  }
+
+  /* * Hero word rotator — plays ONCE on load and settles on the first
+     phrase (an orchestrated entrance, not a loop; endings make motion feel
+     designed). Items 2-3 are decorative duplicates (aria-hidden, base
+     opacity-0) that only exist mid-animation; item 1 is visible at rest,
+     so with animations disabled (motion-reduce, JS-off, crawlers) the
+     settled sentence is simply there. Exit slides up, entry rises from
+     below; the invisible reposition happens while opacity is 0. */
+  @keyframes heroWordFirst {
+    0%, 28% { opacity: 1; transform: translateY(0); }
+    31% { opacity: 0; transform: translateY(-0.3em); }
+    32%, 90% { opacity: 0; transform: translateY(0.3em); }
+    93%, 100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes heroWordSecond {
+    0%, 28% { opacity: 0; transform: translateY(0.3em); }
+    31%, 59% { opacity: 1; transform: translateY(0); }
+    62%, 100% { opacity: 0; transform: translateY(-0.3em); }
+  }
+  @keyframes heroWordThird {
+    0%, 59% { opacity: 0; transform: translateY(0.3em); }
+    62%, 90% { opacity: 1; transform: translateY(0); }
+    93%, 100% { opacity: 0; transform: translateY(-0.3em); }
+  }
+  .animate-hero-word-1 { animation: heroWordFirst 4.5s var(--ease-apple) both; }
+  .animate-hero-word-2 { animation: heroWordSecond 4.5s var(--ease-apple) both; }
+  .animate-hero-word-3 { animation: heroWordThird 4.5s var(--ease-apple) both; }
+
+  /* * Framework marquee (homepage · Works with your stack) — rows of pills in
+     a slow seamless drift. Each row renders its list 4× and translates by
+     -50% (two list-widths, a multiple of the content period), so the wrap
+     point is invisible and the row never runs out of content on ultrawide
+     viewports. Linear timing: a conveyor, not an entrance — easing would
+     read as stalling. Reduced-motion is handled HERE (not a motion-reduce:
+     utility in markup) so the off-switch can't lose a cascade-order fight
+     inside the utilities layer: the rows simply sit still. */
+  @keyframes marqueeDrift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee-a { animation: marqueeDrift 80s linear infinite; }
+  .animate-marquee-b { animation: marqueeDrift 100s linear infinite reverse; }
+  .animate-marquee-c { animation: marqueeDrift 90s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee-a,
+    .animate-marquee-b,
+    .animate-marquee-c { animation: none; }
+  }
+}
+
+/* S2-j: facet's Toaster hardcodes sonner's top-right position, whose default
+   offset overlays the app header's action row (plan-limit pill, nav icons,
+   the account menu). Push the toast stack below the header. */
+[data-sonner-toaster][data-y-position='top'] {
+  top: 72px !important;
+}
+
+/* Analyst's horizon (components/analyst/AnalystHorizon.tsx, PUL-78 round 6): the Pulse home hero's motion (pulse-website
+   styles/globals.css, `hz-*`). On the welcome the rim draws once and the glow rises, then breathes; in a conversation
+   the footer's horizon fades in, and its lit half fades with the answer (a transition in the component). The breathing
+   and fading layers are HTML elements of their own, so the browser animates their opacity without repainting the
+   blurs. Nothing moves under reduced motion. Dark-theme art: the light theme draws none of it and keeps the plain page. */
+.an-hz-rim { stroke-dasharray: 1; stroke-dashoffset: 1; animation: an-hz-draw 2.2s cubic-bezier(0.32, 0.72, 0, 1) 0.15s both; }
+.an-hz-glow {
+  opacity: 0;
+  animation: an-hz-rise 2.8s cubic-bezier(0.32, 0.72, 0, 1) 0.45s both, an-hz-breathe 9s ease-in-out 3.3s infinite alternate;
+}
+.an-hz-in { animation: an-hz-in 700ms ease-out backwards; }
+/* The footer's haze fades out as it climbs instead of ending in a straight line (seen in the options round). */
+.an-hz-footer {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 165px);
+  mask-image: linear-gradient(to bottom, transparent, black 165px);
+}
+@keyframes an-hz-draw { to { stroke-dashoffset: 0; } }
+@keyframes an-hz-rise { to { opacity: 1; } }
+@keyframes an-hz-breathe { from { opacity: 1; } to { opacity: 0.78; } }
+@keyframes an-hz-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .an-hz-rim, .an-hz-glow, .an-hz-in { animation: none !important; }
+  .an-hz-rim { stroke-dashoffset: 0; }
+  .an-hz-glow { opacity: 1; }
+}
+:root.light .an-hz { display: none; }
+@media (prefers-color-scheme: light) {
+  :root.theme-system .an-hz { display: none; }
+}
+
+/* Analyst's answer while its words come (components/analyst/AnalystPage.tsx, live answers, round 6): a caret after the
+   last word. assistant-ui's markdown root carries data-status="running" until the answer is in. The caret is the text's
+   own colour, so it reads in both themes, and it does not blink. */
+.an-md[data-status='running'] > p:last-child::after,
+.an-md[data-status='running'] > :is(ul, ol):last-child > li:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+/* The rise (R55, lib/dashboard-rise.ts): "Open the dashboard" on the setup screen raises the empty dashboard waiting at
+   the foot into the real dashboard. A view transition across the navigation: the setup screen's picture stays still
+   underneath, and the dashboard's picture grows from the peek's place (--rise-x, --rise-y, --rise-scale, set on the
+   root just before the transition) to the window, losing the peek's rounded top as it goes. It takes 1.1 s (RISE_MS)
+   with the setup flow's settling curve (SETTLE). Only while the root carries data-dashboard-rise, so no other move of
+   the app changes. */
+html[data-dashboard-rise]::view-transition-old(root) {
+  animation: none;
+}
+html[data-dashboard-rise]::view-transition-new(root) {
+  transform-origin: 0 0;
+  animation: dashboard-rise 1100ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes dashboard-rise {
+  from {
+    transform: translate(var(--rise-x), var(--rise-y)) scale(var(--rise-scale));
+    border-radius: 28px 28px 0 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    border-radius: 0;
+    opacity: 1;
+  }
+}

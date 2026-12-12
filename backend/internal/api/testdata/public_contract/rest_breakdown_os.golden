@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"os","rows":[{"value":"Linux","visitors":7,"pageviews":15},{"value":"iOS","visitors":4,"pageviews":7},{"value":"Windows","visitors":2,"pageviews":3}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

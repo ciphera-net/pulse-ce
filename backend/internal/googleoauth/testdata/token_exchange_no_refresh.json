@@ -1,0 +1,6 @@
+{
+  "access_token": "ya29.a0AfB_synthetic-access-token-no-refresh",
+  "expires_in": 3599,
+  "scope": "openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/analytics.readonly",
+  "token_type": "Bearer"
+}

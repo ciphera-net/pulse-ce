@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"language","rows":[{"value":"nl","visitors":7,"pageviews":15},{"value":"fr","visitors":4,"pageviews":7},{"value":"de","visitors":2,"pageviews":3}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

@@ -1,0 +1,40 @@
+{
+  "name": "@ciphera-net/facet-tokens",
+  "version": "0.1.1",
+  "license": "AGPL-3.0-only",
+  "description": "Facet design tokens — framework-agnostic source of truth.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./css": "./dist/facet-tokens.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ciphera-net/pulse-ce.git",
+    "directory": "frontend/packages/tokens"
+  },
+  "scripts": {
+    "build": "tsup && node ./scripts/build-css.mjs",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.0"
+  },
+  "private": true
+}

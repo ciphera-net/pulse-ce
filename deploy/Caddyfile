@@ -1,0 +1,10 @@
+# HTTPS for the Community Edition on PULSE_DOMAIN, with a certificate from Let's Encrypt (compose.yml). Caddy sets
+# X-Forwarded-For and X-Forwarded-Proto, which the server takes from it because Caddy runs on Docker's private
+# network, inside TRUSTED_PROXIES' default ranges.
+{
+	email {$ACME_EMAIL}
+}
+
+{$PULSE_DOMAIN} {
+	reverse_proxy pulse:8000
+}

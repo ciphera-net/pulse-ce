@@ -1,0 +1,381 @@
+/*
+ * Facet base styles — dark by default, light opt-in.
+ * Import once at the app root: `import '@ciphera-net/facet/styles'`.
+ * Pairs with the `@ciphera-net/facet-tailwind` preset, which reads these
+ * tokens as `rgb(var(--token) / <alpha-value>)`.
+ *
+ * Theme is chosen by a class on <html>:
+ *   (none) or `dark`   → the dark palette below (unchanged for every consumer)
+ *   `light`            → the light palette
+ *   `theme-system`     → light only while the OS asks for it, via the media query
+ * `theme-system` needs no script: the browser picks the palette before first
+ * paint and follows the OS live. Colour must therefore live ONLY in these
+ * variables; a colour hardcoded in a class ignores the media query.
+ */
+:root {
+  /* shadcn semantic tokens — Facet dark palette, RGB triplets for alpha support */
+  --background: 10 10 10;
+  --foreground: 244 244 244;
+  --card: 15 15 15;
+  --card-foreground: 244 244 244;
+  --popover: 15 15 15;
+  --popover-foreground: 244 244 244;
+  --primary: 253 94 15;
+  --primary-foreground: 10 10 10;
+  --secondary: 20 20 20;
+  --secondary-foreground: 244 244 244;
+  --muted: 20 20 20;
+  --muted-foreground: 138 138 138;
+  --accent: 26 26 26;
+  --accent-foreground: 244 244 244;
+  --destructive: 248 131 107;
+  --destructive-foreground: 10 10 10;
+  --border: 28 28 28;
+  --input: 36 36 36;
+  --ring: 253 94 15;
+
+  /* Orange as TEXT or an icon (`text-brand-ink`). Identical to the brand fill in
+     dark; light needs a darker step because #FD5E0F on white is 3.1:1. Fills
+     keep the literal `brand-orange`. */
+  --brand-ink: 253 94 15;
+
+  /* chrome drawn in raw colour, now per theme */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.15);
+  --selection-fg: #fff;
+
+  /* glass on a pop-up (.facet-glass below): the ink its hairline is drawn in
+     (at 8%), and how much of the popover's fill stays: all of it since 0.25.10,
+     when every pop-up became solid. --glass-popover stays for apps that read
+     it, and is 1 in every theme. */
+  --glass-popover: 1;
+  --glass-ink: 255 255 255;
+
+  /* geometry + motion */
+  --radius: 0px;
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* type stack — apps set --font-sans/--font-mono via next/font; these are
+     fallbacks. --font-display aliases the sans stack (one-family system): the
+     slot stays so `font-display` opt-ins keep working and a future display
+     face is a token change, not a migration. */
+  --font-display: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+/* ── Light palette ("Canvas", Pulse design 23-09-2026 D4) ───────────────────
+   Grey page, white cards: the card stays the brighter surface, as in dark.
+   Every text colour is >= 4.5:1 on the surface it sits on.
+   🔴 The two blocks below MUST stay identical — test-css/facet-css.test.ts
+   parses both and fails if a variable or value differs. */
+:root.light {
+  color-scheme: light;
+  --background: 244 244 244;
+  --foreground: 10 10 10;
+  --card: 255 255 255;
+  --card-foreground: 10 10 10;
+  --popover: 255 255 255;
+  --popover-foreground: 10 10 10;
+  --primary: 253 94 15;
+  --primary-foreground: 10 10 10;
+  --secondary: 240 240 240;
+  --secondary-foreground: 10 10 10;
+  --muted: 240 240 240;
+  --muted-foreground: 99 99 99;
+  --accent: 234 234 234;
+  --accent-foreground: 10 10 10;
+  --destructive: 185 28 28;
+  --destructive-foreground: 255 255 255;
+  --border: 226 226 226;
+  --input: 214 214 214;
+  --ring: 253 94 15;
+  --brand-ink: 194 65 12;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.14);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.24);
+  --selection-fg: #0a0a0a;
+  --glass-popover: 1;
+  --glass-ink: 10 10 10;
+}
+@media (prefers-color-scheme: light) {
+  :root.theme-system {
+    color-scheme: light;
+    --background: 244 244 244;
+    --foreground: 10 10 10;
+    --card: 255 255 255;
+    --card-foreground: 10 10 10;
+    --popover: 255 255 255;
+    --popover-foreground: 10 10 10;
+    --primary: 253 94 15;
+    --primary-foreground: 10 10 10;
+    --secondary: 240 240 240;
+    --secondary-foreground: 10 10 10;
+    --muted: 240 240 240;
+    --muted-foreground: 99 99 99;
+    --accent: 234 234 234;
+    --accent-foreground: 10 10 10;
+    --destructive: 185 28 28;
+    --destructive-foreground: 255 255 255;
+    --border: 226 226 226;
+    --input: 214 214 214;
+    --ring: 253 94 15;
+    --brand-ink: 194 65 12;
+    --scrollbar-thumb: rgba(0, 0, 0, 0.14);
+    --scrollbar-thumb-hover: rgba(0, 0, 0, 0.24);
+    --selection-fg: #0a0a0a;
+    --glass-popover: 1;
+    --glass-ink: 10 10 10;
+  }
+}
+
+::selection {
+  background: rgb(var(--primary) / 0.22);
+  color: var(--selection-fg);
+}
+
+body {
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography rule: all text shares the sans face (Geist); --font-display
+   aliases it. Tailwind preflight resets headings to inherited weight, so page
+   + section headings (h1/h2) get their emphasis here instead: weight 600 with
+   tightened tracking. Size-scale tracking (text-display*) and font-* /
+   tracking-* utilities override per-heading. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ── Thin scrollbar ─────────────────────────────────────────────────────────
+   Ported from Pulse 27-08-2026 so a second app does not show the native OS
+   scrollbar next to Pulse's whisper-thin one. Most visible on Windows/Linux
+   Chrome, where the default bar is wide and opaque. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ── iOS Safari auto-zoom guard ─────────────────────────────────────────────
+   When a text field's computed font-size is below 16px, iOS Safari zooms the
+   viewport on focus and does NOT zoom back out. Facet's own controls render at
+   `text-sm` (14px), so every consumer inherits the bug — including the search
+   field inside CommandPalette and EntityPicker.
+
+   16px below the md breakpoint only; desktop keeps 14px, so nothing >=768px
+   changes. A genuinely dense control opts out with `.allow-small-text`.
+   Ported from Pulse 27-08-2026, where it was fixed app-side; fixing it here is
+   the root cause, since these are Facet's inputs. */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not(.allow-small-text),
+  select:not(.allow-small-text),
+  textarea:not(.allow-small-text) {
+    font-size: 16px;
+  }
+}
+
+/* ── Toast stack clears the header ──────────────────────────────────────────
+   Facet's Toaster pins sonner top-right, whose default offset sits on top of an
+   app header's action row. Pulse patched this in its own globals.css and left a
+   note that the hardcoded position is Facet's; this is that fix, moved to the
+   component that causes it. */
+[data-sonner-toaster][data-y-position='top'] {
+  top: 72px !important;
+}
+
+/* ── Command palette motion ─────────────────────────────────────────────────
+   🔴 WRITTEN AS REAL CSS, DELIBERATELY. Pulse animates its palette with
+   tailwindcss-animate utilities (`animate-in`, `fade-in-0`, `zoom-in-95`), and
+   that plugin is NOT in the Facet preset — the preset ships `theme.extend` only.
+   Those class names therefore generate NO rules in a consumer's bundle and would
+   render as no animation at all, silently. Keyframes here work in every consumer
+   regardless of its Tailwind plugins.
+
+   cmdk 1.1.1 wraps @radix-ui/react-dialog, so [cmdk-overlay] and [cmdk-dialog]
+   carry Radix's data-state. The panel's end frame must equal its static
+   transform (`-translate-x-1/2 -translate-y-1/2`) or it jumps when the
+   animation hands back to the class. */
+@keyframes facet-palette-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes facet-palette-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes facet-palette-panel-in {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes facet-palette-panel-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(0.95); }
+}
+[cmdk-overlay][data-state='open'] {
+  animation: facet-palette-overlay-in 200ms ease;
+}
+[cmdk-overlay][data-state='closed'] {
+  animation: facet-palette-overlay-out 200ms ease;
+}
+[cmdk-dialog][data-state='open'] {
+  animation: facet-palette-panel-in 200ms ease;
+}
+[cmdk-dialog][data-state='closed'] {
+  animation: facet-palette-panel-out 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  [cmdk-overlay],
+  [cmdk-dialog] {
+    animation: none;
+  }
+}
+
+/* ── KeyDerivationProgress, the bar of a wait with no known length ─────────
+   A short piece of the bar travels along its track. A keyframe here, for the
+   reason given above: it works in every consumer whatever its Tailwind holds.
+   With reduced motion the piece stands still at the start of the track. */
+@keyframes facet-progress-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(260%); }
+}
+.facet-progress-slide {
+  animation: facet-progress-slide 1.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .facet-progress-slide {
+    animation: none;
+  }
+}
+
+/* ── A pop-up's surface: solid, never a live blur (0.25.10, 10-12-2026) ─────
+   From 0.25.7 to 0.25.9 every floating surface of Facet was glass: the
+   theme's popover fill at 75 to 82% over a 40 px backdrop blur. On macOS in
+   Low Power Mode a live blur flickers where the page's movement starts and
+   stops (the surface vanishes for a frame and comes back), and a headless
+   browser never shows it. So a pop-up is drawn SOLID: the theme's popover
+   colour, fully opaque, with no backdrop filter. The classes and their
+   hairline and light shadow (Tailwind's shadow-lg, to the value) stay, so no
+   component changes. test-css/facet-css.test.ts fails on a backdrop filter
+   anywhere in this sheet and on a blur utility in a component.
+
+   Three classes, one recipe:
+   - .facet-glass on a pop-up whose content is Facet's own (a Select's list, the
+     account menu, the app launcher, the switcher, the command palette, a toast,
+     the settings' confirm dialogs). The fill sits on the surface.
+   - .facet-glass-layer on a surface that holds the APP's content (Modal,
+     SettingsModal, the phone drawer). The fill sits on ::before, where the
+     blur was: a filter on the element itself would make it the containing
+     block of every fixed descendant. The surface must be positioned and a
+     stacking context; each component pairs the class with `relative z-0` when
+     it is not already fixed with a z-index.
+   - .facet-glass-dark on the tooltip and the info pop-up, which stay dark in
+     every theme: their text is a fixed light grey, and Facet's neutrals do not
+     flip with the theme. On the surface, like .facet-glass.
+
+   Each component drops its own fill, border colour and shadow utilities for
+   these: in an app whose Tailwind utilities load after this sheet, a utility
+   would win. */
+.facet-glass,
+.facet-glass-layer,
+.facet-glass-dark {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.facet-glass,
+.facet-glass-layer {
+  border-color: rgb(var(--glass-ink) / 0.08);
+}
+.facet-glass,
+.facet-glass-layer::before {
+  background-color: rgb(var(--popover));
+}
+.facet-glass-layer {
+  background-color: transparent;
+}
+.facet-glass-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.facet-glass-dark {
+  border-color: rgb(255 255 255 / 0.08);
+  background-color: rgb(15 15 15);
+}
+
+/* ── A field the browser fills in keeps its own look (0.25.9, 08-12-2026) ────
+   When Chrome, Safari or Firefox fill a field by themselves (a saved password,
+   an address, a one-time code), their own stylesheet repaints it with
+   `!important`: Chrome a light blue fill with black text, Safari and Firefox
+   a pale yellow with black text. A page's `!important` cannot outrank the
+   browser's, so the field keeps its look another way, the same in every
+   engine and whenever the fill happens:
+   - the browser's fill is clipped to the letters (`background-clip: text`)
+     and the letters are painted over it in the field's ink, so the field
+     shows what lies behind it;
+   - a field with a fill of its own gets it back as an inset shadow, drawn
+     under the shadows the field already has (a focus ring stays);
+   - the caret takes the ink as well.
+   Two variables carry the look. Unset, the fill is transparent and the ink is
+   the theme's foreground: the look of Facet's Input, Textarea and InputGroup.
+   A field with another fill or ink names it on itself:
+   `[--field-fill:rgb(var(--background))]`, `[--field-ink:#fff]`. A fill that
+   lets its ground through is named as the colour it shows on that ground
+   (`color-mix(in srgb, <fill> <alpha>, <ground>)`): Firefox paints its own
+   colour under an inset shadow that is not opaque. A field that draws its own
+   characters (its text transparent) names its ink `transparent` and sets its
+   font size to 0 while filled (`autofill:text-[0px]`), so the browser's
+   colour, clipped to letters, has no letters to fill.
+   The transition keeps the field's own colours under the letters in Chrome
+   and Safari, so the browser's colour does not show at their edges. Firefox
+   starts no transition for a fill (measured in Firefox 161, 08-12-2026), so
+   there the outermost pixels of the letters of a field without a fill of its
+   own take a little of its yellow.
+   Safari paints two more states that need not match `:-webkit-autofill` (its
+   suggested strong password, shown or hidden). They have a rule of their own
+   inside `@supports`: an engine drops a whole rule over a selector it does not
+   know, and a minifier that merges equal rules cannot merge across it. */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(--field-ink, rgb(var(--foreground)));
+  caret-color: var(--field-ink, rgb(var(--foreground)));
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000), inset 0 0 0 100vmax var(--field-fill, transparent) !important;
+  transition: background-color 0s 31536000s, color 0s 31536000s;
+}
+@supports selector(:-webkit-autofill-and-obscured) {
+  input:-webkit-autofill-strong-password-viewable,
+  input:-webkit-autofill-and-obscured {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: var(--field-ink, rgb(var(--foreground)));
+    caret-color: var(--field-ink, rgb(var(--foreground)));
+    box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000), inset 0 0 0 100vmax var(--field-fill, transparent) !important;
+    transition: background-color 0s 31536000s, color 0s 31536000s;
+  }
+}

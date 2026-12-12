@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"utm_medium","rows":[{"value":"email","visitors":3,"pageviews":4},{"value":"social","visitors":1,"pageviews":2}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

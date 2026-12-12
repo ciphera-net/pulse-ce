@@ -1,0 +1,28 @@
+-- 169_visitor_views_enabled.sql — the per-site gate on visitor-grain reads.
+-- Visitors surface, decision D2 (an internal note §7).
+--
+-- WHAT THIS IS NOT. It is not a collection toggle. Every column the Visitors surface
+-- reads is already written on every request for every site, and this switch changes
+-- nothing about that. It is a DISPLAY gate — a new class of setting in this table,
+-- sitting beside collect_page_paths/collect_geo_data/... which all govern what is
+-- WRITTEN. The copy in the settings UI and on the page's off-state has to say exactly
+-- that, because a switch that looks like a collection toggle and is not would be the
+-- worst kind of privacy control: one whose owner believes it stops data existing.
+--
+-- WHY DEFAULT FALSE. The four /sites/:id/visitors* endpoints read at visitor grain.
+-- Nobody gets that surface by having upgraded — enabling it is a deliberate act by a
+-- site owner, and it writes an org_audit_log row (site_visitor_views_enabled /
+-- site_visitor_views_disabled, precedent site_timezone_changed). Default-false also
+-- means this migration cannot change what any existing site can currently read.
+--
+-- NOT NULL + DEFAULT false is safe to add in place: Postgres 11+ stores the default in
+-- the catalogue rather than rewriting the table, so this does not rewrite events' much
+-- larger sibling or take a long ACCESS EXCLUSIVE lock on sites (6 rows in production).
+--
+-- NO INDEX. Measured before writing this (P1, an internal note
+-- §11): the surface's five queries run in 6.8–20.6 ms against the largest production
+-- site, served by idx_events_visible and the per-partition (site_id, timestamp) index.
+-- Migration 163 asked for EXPLAIN evidence before adding an index on visitor_id; the
+-- evidence says no. Revisit when a month partition passes ~1M rows.
+
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS visitor_views_enabled BOOLEAN NOT NULL DEFAULT false;

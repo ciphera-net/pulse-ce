@@ -1,0 +1,55 @@
+Pulse Analytics has not counted a visit from example.com yet. The script ran on another address: see seen_on. The latest install check failed at the step "tag": wrong_domain.
+
+{
+  "check": {
+    "finished_at": "2026-12-04T09:15:21Z",
+    "passed": false,
+    "started_at": "2026-12-04T09:15:02Z",
+    "status": "done",
+    "steps": [
+      {
+        "key": "page",
+        "state": "pass",
+        "status": 200
+      },
+      {
+        "cause": "wrong_domain",
+        "found": "www.example.org",
+        "found_source": "site-supplied",
+        "key": "tag",
+        "state": "fail"
+      },
+      {
+        "key": "script",
+        "state": "skipped"
+      },
+      {
+        "key": "visit",
+        "state": "skipped"
+      }
+    ]
+  },
+  "domain": "example.com",
+  "first_event_at": null,
+  "install_status": "never_installed",
+  "last_event_at": null,
+  "seen_on": [
+    {
+      "events": 6,
+      "first_seen_at": "2026-12-04T09:12:00Z",
+      "host": "localhost",
+      "kind": "local",
+      "last_seen_at": "2026-12-04T09:14:30Z",
+      "source": "visitor-supplied"
+    },
+    {
+      "events": 1,
+      "first_seen_at": "2026-12-04T09:12:00Z",
+      "host": "staging.example.org",
+      "kind": "other",
+      "last_seen_at": "2026-12-04T09:12:00Z",
+      "source": "visitor-supplied"
+    }
+  ],
+  "site_id": "11111111-0000-0000-0000-000000000001"
+}

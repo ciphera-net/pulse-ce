@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pulse.lifecycle_install_stalled.v1",
+  "title": "Install Has Not Started",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site_id",
+    "site_created_at"
+  ],
+  "properties": {
+    "site_id": {
+      "type": "string",
+      "description": "sites.id — the site that was added and has never sent an event. Scoped per SITE rather than per org, unlike the other lifecycle types: a workspace can add three sites and get exactly one of them wrong.",
+      "format": "uuid"
+    },
+    "site_created_at": {
+      "type": "string",
+      "description": "sites.created_at, carried AS MEASURED so a card read later still says something true. 🔴 The renderer states this instant and never computes 'waiting N days' from now(), which would make a delayed send tell a different story than a prompt one.",
+      "format": "date-time"
+    },
+    "domain": {
+      "type": "string",
+      "description": "sites.domain. Optional, as in every sibling: the in-app renderer resolves a site name from site_id, the email renderer has no resolver. It is also the only name this event can carry — the workspace name lives in ciphera_id and pulse-backend cannot read it."
+    },
+    "traffic": {
+      "type": "string",
+      "enum": [
+        "none",
+        "filtered"
+      ],
+      "description": "What reached Pulse from the site. \"none\": nothing did, so the script is not on its pages, the site is not live, or nobody has opened it. \"filtered\": events arrived and every one was filtered (an automated browser, the site's own page rules, test traffic), so the snippet works and the copy must not say it is missing. A site whose events the workspace's limit refused is never sent this type. Added 04-11-2026; absent on events created before, which render as \"none\"."
+    },
+    "filter_reason": {
+      "type": "string",
+      "enum": [
+        "automated",
+        "page_rules",
+        "other"
+      ],
+      "description": "Narrows traffic=\"filtered\": \"automated\" when every dropped event was Cerberus's, \"page_rules\" when every one was the site's own exclusion, \"other\" when they are mixed or unnamed. A deliberately coarse vocabulary: pulse-backend's drop reason slugs are operator-only and never travel. Added 04-11-2026."
+    },
+    "inactive_deletion_on": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Optional (added 07-12-2026, owner ruling R158, W2 b): the UTC day (YYYY-MM-DD) the inactive-workspace rule (Terms 14.3) deletes the team with its sites if nobody signs in, as pulse-backend measured it when it produced the day-60 reminder (lifecycle_install_last): the day the team's quiet reaches 90 days with its first warning sent on time, the earliest day the rule can delete it, so a sign-in before it always keeps the team. Sent only on that reminder, only when nothing has arrived from the site, and only for a team on its way to that deletion (the rule running, no paid plan and no demo site, no site of the team that ever received data). Present: day 60's email adds 'If nobody signs in to the team before <day>, Pulse deletes it with its sites.' Absent (an older producer, or a team not on that path): the email reads as before. The other install reminders share this schema and never read it."
+    },
+    "site_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "Optional (added 08-12-2026): sites.site_key, the site's own key (pulse-backend migration 289), sent with the reminders that carry the script (lifecycle_install_stalled, lifecycle_install_final, lifecycle_install_live, lifecycle_install_last) when nothing has arrived. The script in the email then carries data-site-key after data-domain, exactly as the dashboard's install panel writes it, so a script pasted from the email lets Pulse match a visit by the key when its address does not. Absent: the script is the one without a key. The pattern is the key's own format, so nothing else can reach the tag."
+    },
+    "site_look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "looked_at"
+      ],
+      "description": "Optional (added 08-12-2026): what Pulse found when it looked at the site's homepage before this reminder (an internal note). Codes and facts only, never the page's own text: a state, the instant of the look that decided it, and the one fact its words need. Sent only with the reminders of day 1, 14, 30 and 60, only when nothing has arrived, and only when the look settled something; absent, the email reads as before. Day 1 says the state's paragraph in place of its list of guesses, and days 14, 30 and 60 its first sentence. The day-4 note and the emails about filtered visits never read it.",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "no_such_name",
+            "no_answer",
+            "error_status",
+            "not_let_in",
+            "redirects_elsewhere",
+            "platform",
+            "script_other_domain",
+            "script_blocked_csp",
+            "script_works",
+            "script_missing"
+          ],
+          "description": "no_such_name: the address and its www twin do not exist (two looks hours apart agreed). no_answer: the name resolves and nothing answered over https (two looks hours apart agreed). error_status: the homepage answered 404, 410 or 5xx (http_status). not_let_in: the homepage answered 401, 403, 407 or 429, or with a bot challenge. redirects_elsewhere: the visit ended on another domain, outside the address and its subdomains (final_host). platform: the script is not on the homepage, or could not be checked in a browser and is not in its HTML, and the page looks like it runs a known platform (platform, platform_name). script_other_domain: the Pulse tag on the homepage names another address (script_domain). script_blocked_csp: the tag is there and the site's Content Security Policy blocks the script. script_works: a test visit from the homepage reached Pulse. script_missing: a browser found no Pulse tag on the homepage and no platform was recognised."
+        },
+        "looked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "When the look that decided the state finished, as measured (RFC 3339). Carried, never printed: the words say what Pulse found, not when."
+        },
+        "http_status": {
+          "type": "integer",
+          "minimum": 400,
+          "maximum": 599,
+          "description": "The status the homepage answered with. Required for error_status, whose paragraph names it; may accompany not_let_in."
+        },
+        "final_host": {
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
+          "description": "The host the visit ended on after the redirects, lower case. Required for redirects_elsewhere. A hostname only: the pattern admits no quote, space, slash or markup."
+        },
+        "platform": {
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$",
+          "description": "The platform id of pulse-backend's fingerprint rules (internal/detect: wordpress, shopify, nextjs, ...). Required for platform. It picks the follow-up sentences; an id the renderer has none for is named by the first sentence alone."
+        },
+        "platform_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9]([A-Za-z0-9 .]*[A-Za-z0-9])?$",
+          "description": "How the platform is written (\"WordPress\", \"Next.js\"), from pulse-backend's fixed list (detect.FrameworkName), never from the page. Required for platform."
+        },
+        "script_domain": {
+          "type": "string",
+          "maxLength": 253,
+          "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
+          "description": "The address the Pulse tag on the homepage names (its data-domain), lower case. Required for script_other_domain. A hostname only, as final_host."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "error_status"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "http_status"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "redirects_elsewhere"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "final_host"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "platform"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "platform",
+              "platform_name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "script_other_domain"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "script_domain"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

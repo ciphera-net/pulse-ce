@@ -1,0 +1,143 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "eventName"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "eventCount",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "click"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "40"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "file_download"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "sign_up"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "12"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "Sign_Up"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "page_view"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "700"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "session_start"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "90"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "first_visit"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "40"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "user_engagement"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "60"
+    }
+   ]
+  }
+ ],
+ "rowCount": 8,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "propertyQuota": {
+  "tokensPerDay": {
+   "consumed": 1000,
+   "remaining": 199000
+  },
+  "tokensPerHour": {
+   "consumed": 2000,
+   "remaining": 38000
+  },
+  "concurrentRequests": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "serverErrorsPerProjectPerHour": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "potentiallyThresholdedRequestsPerHour": {
+   "consumed": 0,
+   "remaining": 120
+  },
+  "tokensPerProjectPerHour": {
+   "consumed": 500,
+   "remaining": 13500
+  }
+ },
+ "kind": "analyticsData#runReport"
+}

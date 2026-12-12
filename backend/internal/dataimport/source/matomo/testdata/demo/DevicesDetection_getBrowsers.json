@@ -1,0 +1,178 @@
+{
+  "2026-09-23": [
+    {
+      "label": "Chrome",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 8,
+      "sum_visit_length": "98",
+      "bounce_count": "1",
+      "nb_visits_converted": "1",
+      "goals": {
+        "idgoal=1": {
+          "nb_conversions": 1,
+          "nb_visits_converted": 1,
+          "revenue": 0
+        },
+        "idgoal=2": {
+          "nb_conversions": 1,
+          "nb_visits_converted": 1,
+          "revenue": 0
+        }
+      },
+      "nb_conversions": 2,
+      "revenue": 0,
+      "logo": "plugins/Morpheus/icons/dist/browsers/CH.png",
+      "segment": "browserCode==CH"
+    },
+    {
+      "label": "Headless Chrome",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "9",
+      "nb_users": 0,
+      "max_actions": 9,
+      "sum_visit_length": "62",
+      "bounce_count": "0",
+      "nb_visits_converted": "1",
+      "goals": {
+        "idgoal=1": {
+          "nb_conversions": 1,
+          "nb_visits_converted": 1,
+          "revenue": 0
+        },
+        "idgoal=2": {
+          "nb_conversions": 1,
+          "nb_visits_converted": 1,
+          "revenue": 0
+        }
+      },
+      "nb_conversions": 2,
+      "revenue": 0,
+      "logo": "plugins/Morpheus/icons/dist/browsers/HC.png",
+      "segment": "browserCode==HC"
+    }
+  ],
+  "2026-09-24": [
+    {
+      "label": "Chrome",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/CH.png",
+      "segment": "browserCode==CH"
+    }
+  ],
+  "2026-09-25": [
+    {
+      "label": "Chrome",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/CH.png",
+      "segment": "browserCode==CH"
+    },
+    {
+      "label": "Microsoft Edge",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/PS.png",
+      "segment": "browserCode==PS"
+    },
+    {
+      "label": "Safari",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/SF.png",
+      "segment": "browserCode==SF"
+    }
+  ],
+  "2026-09-26": [
+    {
+      "label": "Chrome Mobile",
+      "nb_uniq_visitors": 6,
+      "nb_visits": 6,
+      "nb_actions": "7",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "3",
+      "bounce_count": "5",
+      "nb_visits_converted": "2",
+      "goals": {
+        "idgoal=1": {
+          "nb_conversions": 2,
+          "nb_visits_converted": 2,
+          "revenue": 0
+        }
+      },
+      "nb_conversions": 2,
+      "revenue": 0,
+      "logo": "plugins/Morpheus/icons/dist/browsers/CM.png",
+      "segment": "browserCode==CM"
+    },
+    {
+      "label": "Chrome",
+      "nb_uniq_visitors": 4,
+      "nb_visits": 4,
+      "nb_actions": "11",
+      "nb_users": 0,
+      "max_actions": 8,
+      "sum_visit_length": "26",
+      "bounce_count": "3",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/CH.png",
+      "segment": "browserCode==CH"
+    },
+    {
+      "label": "Firefox",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "14",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/FF.png",
+      "segment": "browserCode==FF"
+    },
+    {
+      "label": "Mobile Safari",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/browsers/MF.png",
+      "segment": "browserCode==MF"
+    }
+  ],
+  "2026-09-27": []
+}

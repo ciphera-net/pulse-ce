@@ -1,0 +1,9 @@
+# Installed by `npm ci` in the Dockerfile's deps stage and by a local
+# `npm install` when working on the runner. package-lock.json IS tracked — it is
+# what makes the image's dependency tree reproducible, and the whole point of
+# this service is that its versions do not float.
+node_modules/
+
+# Output of scripts/export-audit-descriptions.mjs when run without --out. The
+# catalogue's real home is pulse-frontend/lib/pagespeed/audit-descriptions.json.
+audit-descriptions.json

@@ -1,0 +1,278 @@
+{
+  "2026-09-19": [
+    {
+      "label": "fall-launch",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": 10,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 830,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==fall-launch",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 4,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 247,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 2
+    }
+  ],
+  "2026-09-20": [
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 5,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 368,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "utm-only-fall-launch",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 6,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 468,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-only-fall-launch",
+      "idsubdatatable": 2
+    }
+  ],
+  "2026-09-21": [
+    {
+      "label": "fall-launch",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": 8,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 606,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==fall-launch",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "product-hunt-day",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 255,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==product-hunt-day",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 2,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 104,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 3
+    }
+  ],
+  "2026-09-22": [
+    {
+      "label": "utm-only-fall-launch",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 118,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-only-fall-launch",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "fall-launch",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 239,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==fall-launch",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-23": [
+    {
+      "label": "utm-only-fall-launch",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 7,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 625,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-only-fall-launch"
+    },
+    {
+      "label": "product-hunt-day",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 4,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 377,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==product-hunt-day",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 246,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 2
+    }
+  ],
+  "2026-09-24": [
+    {
+      "label": "utm-only-fall-launch",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": 8,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 614,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-only-fall-launch",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 1,
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": 0,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-25": [
+    {
+      "label": "utm-only-fall-launch",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 6,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 480,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-only-fall-launch",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-26": [
+    {
+      "label": "utm-only-fall-launch",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 4,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 221,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-only-fall-launch",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "product-hunt-day",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 1,
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": 0,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==product-hunt-day"
+    },
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 1,
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": 0,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-27": [
+    {
+      "label": "utm-campaign-only",
+      "nb_uniq_visitors": 4,
+      "nb_visits": 4,
+      "nb_actions": 14,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 734,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==utm-campaign-only",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "fall-launch",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 5,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 2,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==campaign;referrerName==fall-launch",
+      "idsubdatatable": 1
+    }
+  ]
+}

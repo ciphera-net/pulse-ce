@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/ciphera-net/pulse-ce/discussions
+    about: Ask how to do something, or share an idea.
+  - name: Report a security problem
+    url: https://github.com/ciphera-net/pulse-ce/security/policy
+    about: Please do not open an issue for a security problem.

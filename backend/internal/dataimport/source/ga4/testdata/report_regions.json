@@ -1,0 +1,133 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "date"
+  },
+  {
+   "name": "countryId"
+  },
+  {
+   "name": "region"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "totalUsers",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "sessions",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "screenPageViews",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "US"
+    },
+    {
+     "value": "California"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "2"
+    },
+    {
+     "value": "2"
+    },
+    {
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "BE"
+    },
+    {
+     "value": "Flanders"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "BE"
+    },
+    {
+     "value": "(not set)"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  }
+ ],
+ "rowCount": 3,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "propertyQuota": {
+  "tokensPerDay": {
+   "consumed": 1000,
+   "remaining": 199000
+  },
+  "tokensPerHour": {
+   "consumed": 2000,
+   "remaining": 38000
+  },
+  "concurrentRequests": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "serverErrorsPerProjectPerHour": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "potentiallyThresholdedRequestsPerHour": {
+   "consumed": 0,
+   "remaining": 120
+  },
+  "tokensPerProjectPerHour": {
+   "consumed": 500,
+   "remaining": 13500
+  }
+ },
+ "kind": "analyticsData#runReport"
+}

@@ -1,0 +1,11 @@
+-- Rollback of 187_site_page_decay_episodes.sql.
+--
+-- ⚠️ DESTRUCTIVE, and it destroys the DEDUP LEDGER rather than mere data. Every
+-- page currently announced-and-still-decayed loses its open episode, so the next
+-- pass re-opens all of them and — in live mode, past the floor — announces every
+-- one again. Re-creating the table is not re-creating the state.
+--
+-- If the intent is to stop the detector, engage its kill switch in Unleash instead
+-- (page-decay-watch-disabled, or customer-email-disabled for every sending job):
+-- every pass is then skipped whole and the ledger stays intact.
+DROP TABLE IF EXISTS site_page_decay_episodes;

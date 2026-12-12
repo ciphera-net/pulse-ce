@@ -1,0 +1,744 @@
+{
+ "dimensionCompatibilities": [
+  {
+   "dimensionMetadata": {
+    "apiName": "brandingInterest"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "campaignId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "campaignName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360AccountId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360AccountName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360AdvertiserId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360AdvertiserName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CampaignId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CampaignName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CreativeFormat"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CreativeId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CreativeName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CreativeType"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CreativeTypeId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360CreativeVersion"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360Medium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360PlacementCostStructure"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360PlacementId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360PlacementName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360RenderingId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360SiteId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360SiteName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360Source"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cm360SourceMedium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cohortNthDay"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cohortNthMonth"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "cohortNthWeek"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "defaultChannelGroup"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360AdvertiserId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360AdvertiserName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360CampaignId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360CampaignName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360CreativeFormat"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360CreativeId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360CreativeName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360ExchangeId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360ExchangeName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360InsertionOrderId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360InsertionOrderName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360LineItemId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360LineItemName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360Medium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360PartnerId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360PartnerName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360Source"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "dv360SourceMedium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsAccountName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsAdGroupId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsAdGroupName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsAdNetworkType"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsCampaignId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsCampaignName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsCampaignType"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsCreativeId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsCustomerId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsKeyword"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "googleAdsQuery"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemAffiliation"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemBrand"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemCategory"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemCategory2"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemCategory3"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemCategory4"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemCategory5"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemListId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemListName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemListPosition"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemLocationID"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemPromotionCreativeName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemPromotionCreativeSlot"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemPromotionId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemPromotionName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "itemVariant"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualAdContent"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualCampaignId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualCampaignName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualCreativeFormat"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualMarketingTactic"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualMedium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualSource"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualSourceMedium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualSourcePlatform"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "manualTerm"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "medium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "primaryChannelGroup"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360AdGroupId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360AdGroupName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360CampaignId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360CampaignName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360CreativeFormat"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360EngineAccountId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360EngineAccountName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360EngineAccountType"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360KeywordText"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360ManagerAccountId"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360ManagerAccountName"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360Medium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360Query"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360Source"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sa360SourceMedium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "source"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sourceMedium"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "sourcePlatform"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "userAgeBracket"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "dimensionMetadata": {
+    "apiName": "userGender"
+   },
+   "compatibility": "INCOMPATIBLE"
+  }
+ ],
+ "metricCompatibilities": [
+  {
+   "metricMetadata": {
+    "apiName": "advertiserAdClicks"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "advertiserAdCost"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "advertiserAdCostPerClick"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "advertiserAdCostPerKeyEvent"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "advertiserAdImpressions"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "cohortActiveUsers"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "cohortTotalUsers"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "grossItemRevenue"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "itemDiscountAmount"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "itemRefundAmount"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "itemRevenue"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "organicGoogleSearchAveragePosition"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "organicGoogleSearchClickThroughRate"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "organicGoogleSearchClicks"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "organicGoogleSearchImpressions"
+   },
+   "compatibility": "INCOMPATIBLE"
+  },
+  {
+   "metricMetadata": {
+    "apiName": "returnOnAdSpend"
+   },
+   "compatibility": "INCOMPATIBLE"
+  }
+ ]
+}

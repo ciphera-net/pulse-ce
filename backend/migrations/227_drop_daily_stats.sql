@@ -1,0 +1,19 @@
+-- 227_drop_daily_stats.sql: drop the retired per-day pre-aggregate (PULSE-236 D3, PULSE-320,
+-- pulse-backend#1043).
+--
+-- Since D2 (#1042, deployed 06-10-2026) no product path reads or writes daily_stats: the day
+-- series, baseline, captures and site list read dashboard_daily, sites.last_event_at or live
+-- events, and the legacy cycle writes page_daily only. Its last runtime reference, the
+-- analytics reset's DELETE, went in #1044, which deployed BEFORE this migration (code first,
+-- then the drop: the #264 order), so no running pod names the table when it goes.
+--
+-- Measured on production before the drop (06-10-2026, standby): 2,935 rows / 18 sites /
+-- 1.2 MB; not in the CDC publication (pulse_events_cdc lists events only); no dependent view,
+-- function, trigger or inbound foreign key. Its one outbound foreign key (site_id → sites)
+-- goes with it. A frozen CSV of its final contents is kept with the D3 record
+-- (an internal note), and every pre-drop backup holds it.
+--
+-- rollback/227_rollback_daily_stats.sql recreates the EMPTY table (definition dumped from a
+-- migration-built schema, checked equal to production's columns, defaults and indexes). The
+-- rows come back only from a backup or that CSV.
+DROP TABLE IF EXISTS daily_stats;

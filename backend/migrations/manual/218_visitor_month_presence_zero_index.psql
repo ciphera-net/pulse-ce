@@ -1,0 +1,27 @@
+-- 218_visitor_month_presence_zero_index.psql — run BEFORE deploying migration 218 on any
+-- database whose visitor_month_presence heap is larger than 16 MB (production). Idempotent.
+--
+--   psql -d pulse -f migrations/manual/218_visitor_month_presence_zero_index.psql
+--
+-- Builds idx_visitor_month_presence_zero CONCURRENTLY: no lock that blocks the rollup writer,
+-- at the cost of two table scans and a wait for every transaction open when the build starts.
+-- A CONCURRENTLY build that fails leaves an INVALID index behind; this script drops that first,
+-- also CONCURRENTLY, then builds again. Migration 218 then finds the index valid and does
+-- nothing. Why the index exists: the header of migrations/218_visitor_month_presence_zero_index.sql.
+
+\set ON_ERROR_STOP on
+\timing on
+
+SET lock_timeout = 0;
+
+SELECT 'DROP INDEX CONCURRENTLY IF EXISTS public.idx_visitor_month_presence_zero'
+  FROM pg_index x
+ WHERE x.indexrelid = to_regclass('public.idx_visitor_month_presence_zero')
+   AND NOT x.indisvalid
+\gexec
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_visitor_month_presence_zero
+    ON visitor_month_presence (site_id, vmonth) WHERE active_days = 0;
+
+SELECT indexrelid::regclass AS index, indisvalid, pg_size_pretty(pg_relation_size(indexrelid)) AS size
+  FROM pg_index WHERE indexrelid = 'public.idx_visitor_month_presence_zero'::regclass;

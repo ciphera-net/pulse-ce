@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pulse.performance_report.v1",
+  "title": "Performance Report",
+  "description": "A site's finished performance check run (migration 062; plan an internal note, \"Phase 2: the report emails\", ruled 02-12-2026): the mobile and the desktop check of one scheduled run, both ok. Shared by site_performance_first_report (no previous run) and site_performance_report. Every value is as measured, never recomputed at render, and nothing names the workspace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site_id",
+    "domain",
+    "frequency",
+    "checked_on",
+    "previous_checked_on",
+    "scores",
+    "previous_scores",
+    "timings",
+    "fixes"
+  ],
+  "properties": {
+    "site_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "description": "sites.id. The button opens the site's Performance page by it. A pattern, because `format` is an annotation only in this validator."
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253,
+      "pattern": "^\\S+$",
+      "description": "sites.domain: the email names the site by it. A host name, so no whitespace."
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "monthly"
+      ],
+      "description": "performance_config.frequency: \"Pulse checks again every week\" and \"this week's performance check\". A daily check is not a report."
+    },
+    "checked_on": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "The run's day, YYYY-MM-DD in the site's timezone."
+    },
+    "previous_checked_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "The site's previous complete run's day, YYYY-MM-DD in the site's timezone, or null when there is none (always for the first report). Null exactly when previous_scores is."
+    },
+    "scores": {
+      "$ref": "#/$defs/scores"
+    },
+    "previous_scores": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scores"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The previous complete run's scores, the same shape, or null when there is none. Null exactly when previous_checked_on is."
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phone",
+        "computer"
+      ],
+      "properties": {
+        "phone": {
+          "$ref": "#/$defs/timings"
+        },
+        "computer": {
+          "$ref": "#/$defs/timings"
+        }
+      },
+      "description": "The run's lab timings: phone is the mobile check, computer the desktop one."
+    },
+    "fixes": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/fix"
+      },
+      "description": "Up to three items for the phone, in the order the Performance page lists them: the performance group's items that carry an estimate, opportunities by savings_ms first, then insights whose estimate is bytes or time. Empty when there is nothing to fix."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "previous_checked_on": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_scores": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "previous_scores": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_checked_on": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "performance_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "The Performance score, 0 to 100, never null: a run is complete only when both of its checks have one, and the subject and lead state both."
+    },
+    "score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "A Lighthouse category score, 0 to 100, or null when the check produced none."
+    },
+    "device_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "performance",
+        "accessibility",
+        "best_practices",
+        "seo"
+      ],
+      "properties": {
+        "performance": {
+          "$ref": "#/$defs/performance_score"
+        },
+        "accessibility": {
+          "$ref": "#/$defs/score"
+        },
+        "best_practices": {
+          "$ref": "#/$defs/score"
+        },
+        "seo": {
+          "$ref": "#/$defs/score"
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phone",
+        "computer"
+      ],
+      "properties": {
+        "phone": {
+          "$ref": "#/$defs/device_scores"
+        },
+        "computer": {
+          "$ref": "#/$defs/device_scores"
+        }
+      },
+      "description": "The four category scores of the mobile check (phone) and of the desktop check (computer)."
+    },
+    "timing": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "A lab metric as Lighthouse measured it, or null when it did not."
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fcp_ms",
+        "lcp_ms",
+        "tbt_ms",
+        "cls",
+        "si_ms"
+      ],
+      "properties": {
+        "fcp_ms": {
+          "$ref": "#/$defs/timing"
+        },
+        "lcp_ms": {
+          "$ref": "#/$defs/timing"
+        },
+        "tbt_ms": {
+          "$ref": "#/$defs/timing"
+        },
+        "cls": {
+          "$ref": "#/$defs/timing"
+        },
+        "si_ms": {
+          "$ref": "#/$defs/timing"
+        }
+      }
+    },
+    "fix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "savings_ms",
+        "savings_bytes"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Lighthouse's own English title, as the Performance page shows it."
+        },
+        "savings_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The estimated saving in milliseconds, or null."
+        },
+        "savings_bytes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The estimated saving in bytes, or null."
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "savings_ms": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "properties": {
+            "savings_bytes": {
+              "type": "number"
+            }
+          }
+        }
+      ],
+      "description": "One item that slows the page down on a phone, with its estimate: in time, in bytes, or both. An item with neither is not sent."
+    }
+  }
+}

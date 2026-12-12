@@ -1,0 +1,3 @@
+status: 200
+
+{"site_id":"{{site}}","range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"filters":[],"suppressed":false,"min_cell_size":0,"visitors":13,"pageviews":25,"bounce_rate":53.84615384615385,"avg_duration":120,"avg_scroll_depth":null,"avg_visible_duration":null}

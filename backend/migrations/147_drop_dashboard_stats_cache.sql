@@ -1,0 +1,22 @@
+-- 147_drop_dashboard_stats_cache.sql
+--
+-- Drops the dashboard_stats_cache materialized view (created by 036) and its
+-- indexes (dropped implicitly with the view).
+--
+-- WHY. The view was refreshed every aggregation cycle (~60s) and read by
+-- NOTHING: no query in the codebase ever selected from it — the dashboard
+-- reads `events` at request time (conviction-filtered, so retro-convictions
+-- are honoured) behind the Redis response cache, which a static per-day
+-- matview could never do. Verified twice: the 18-08 dashboard audit (F21)
+-- and again immediately before this drop (zero `FROM dashboard_stats_cache`
+-- sites). Every refresh was pure write load on the primary.
+--
+-- ORDERING. The refresh code was removed FIRST and deployed to this
+-- environment before this migration runs (the cleanup-contract order:
+-- consumer removal ships first, then the artifact drop) — so no running
+-- replica can attempt to REFRESH a dropped view.
+--
+-- ROLLBACK. Recreate by re-running 036_add_dashboard_stats_materialized_view
+-- and REFRESH once; the view is derived state, nothing is lost by dropping it.
+
+DROP MATERIALIZED VIEW IF EXISTS dashboard_stats_cache;

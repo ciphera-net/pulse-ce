@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"visitors":2,"pageviews":3,"bounce_rate":50,"avg_duration":60,"avg_scroll_depth":0,"avg_visible_duration":0},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

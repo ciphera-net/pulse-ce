@@ -1,0 +1,23 @@
+{
+  "idsite": 3,
+  "name": "virtual-drums.com",
+  "description": "",
+  "main_url": "http://www.virtual-drums.com",
+  "ts_created": "2008-01-27 01:41:53",
+  "timezone": "America/New_York",
+  "currency": "USD",
+  "exclude_unknown_urls": 1,
+  "excluded_ips": "",
+  "excluded_parameters": "",
+  "excluded_user_agents": "",
+  "excluded_referrers": "",
+  "sitesearch": 1,
+  "sitesearch_keyword_parameters": "",
+  "sitesearch_category_parameters": "",
+  "group": "",
+  "type": "website",
+  "keep_url_fragment": 0,
+  "ecommerce": 0,
+  "timezone_name": "United States - New York",
+  "currency_name": "US Dollar"
+}

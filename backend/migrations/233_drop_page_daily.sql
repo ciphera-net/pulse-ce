@@ -1,0 +1,32 @@
+-- 233_drop_page_daily.sql: drop the retired Postgres page_daily (migration 186) (PUL-17, Phase 2 of
+-- an internal note).
+--
+-- page_daily lives in ClickHouse only (pulse.page_daily): the legacy aggregator writes it there,
+-- both readers (the Pages trend, CH_READ_PAGE_TRENDS; the decay watcher, CH_READ_PAGE_DECAY) and
+-- the nightly drift check read it there, and its history was copied from this table on 10-10-2026
+-- (cmd/sync-page-daily-ch: 608,262 rows equal, then a dry run that found nothing to write). The
+-- code that wrote and read this table went in the code PR that deployed BEFORE this migration
+-- (code first, then the drop: the #264 order), so no running pod names it when it goes.
+--
+-- Measured on production before the drop (11-10-2026, standby, read only): 637,070 rows, 289 MB.
+-- Owned by pulse_owner, as is `sites`; the production migrate role is a member of pulse_owner with
+-- INHERIT, so it may drop it (the ownership check CI cannot see, CI migrating as the database
+-- owner). No dependent view or rule, no trigger, no inbound foreign key, not in the CDC
+-- publication. One outbound foreign key, site_id → sites ON DELETE CASCADE, goes with the table.
+--
+-- 🔴 LOCK. Dropping the REFERENCING side of a foreign key to `sites` takes an ACCESS EXCLUSIVE lock
+-- on `sites` to remove the constraint's triggers there; on 06-10-2026 a DROP behind a long reader
+-- held `sites` for 103 s and every request touching a site queued behind it. lock_timeout bounds
+-- that wait: if any session holds a lock on sites (a long read included) the migration gives up
+-- after 5 s, its transaction (cmd/migrate wraps each file in one) rolls back with nothing dropped,
+-- and the deploy fails visibly to be retried at a quieter moment — never a queue on sites.
+-- TestMigration233GivesUpOnABusySitesTable holds a lock on sites and proves it.
+--
+-- The rows are not kept here: every one of them is in pulse.page_daily (the copy was proven equal
+-- and the aggregator has written ClickHouse alone since the code PR), and every pre-drop backup
+-- holds the table. rollback/233_rollback_drop_page_daily.sql recreates the EMPTY table with the
+-- definition it had (migration 186; equal to production's columns, defaults, constraints and
+-- indexes, read on the standby 11-10-2026); nothing in the code reads it.
+SET LOCAL lock_timeout = '5s';
+
+DROP TABLE IF EXISTS page_daily;

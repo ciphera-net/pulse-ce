@@ -1,0 +1,4 @@
+node_modules/
+.next/
+frontend/packages/*/dist/
+.env

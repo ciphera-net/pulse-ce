@@ -1,0 +1,46 @@
+{
+  "name": "@ciphera-net/pulse-integrations",
+  "version": "0.1.4",
+  "license": "AGPL-3.0-only",
+  "description": "Pulse's integration registry — install snippets, support tiers, and category metadata for every platform Pulse supports. Single source of truth for the dashboard and the marketing site.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ciphera-net/pulse-ce.git",
+    "directory": "frontend/packages/pulse-integrations"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "esbuild": "^0.27.3",
+    "react": "^19",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.0"
+  },
+  "private": true
+}

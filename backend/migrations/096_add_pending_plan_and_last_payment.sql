@@ -1,0 +1,5 @@
+ALTER TABLE organization_billing
+ADD COLUMN IF NOT EXISTS pending_plan_id TEXT DEFAULT '',
+ADD COLUMN IF NOT EXISTS pending_limit BIGINT DEFAULT 0,
+ADD COLUMN IF NOT EXISTS pending_interval TEXT DEFAULT '',
+ADD COLUMN IF NOT EXISTS last_payment_id TEXT DEFAULT '';

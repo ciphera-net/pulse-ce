@@ -1,0 +1,6 @@
+status: 200
+X-Pulse-Min-Cell-Size: 0
+X-Pulse-Suppressed-Pageviews: 0
+X-Pulse-Suppressed-Rows: 0
+
+[{"path":"/home","pageviews":6,"visitors":0,"bounce_rate":null,"avg_duration":null},{"path":"/pricing","pageviews":3,"visitors":0,"bounce_rate":null,"avg_duration":null},{"path":"/signup","pageviews":3,"visitors":0,"bounce_rate":null,"avg_duration":null},{"path":"/blog","pageviews":2,"visitors":0,"bounce_rate":null,"avg_duration":null},{"path":"/about","pageviews":1,"visitors":0,"bounce_rate":null,"avg_duration":null}]

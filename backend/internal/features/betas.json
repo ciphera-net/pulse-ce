@@ -1,0 +1,16 @@
+[
+  {"flag": "ga4-import", "name": "Google Analytics import"},
+  {"flag": "yearly-summary", "name": "Yearly summary email"},
+  {"flag": "send-to-developer", "name": "Email the script to your developer"},
+  {"flag": "daily-summary", "name": "Daily summary email"},
+  {"flag": "site-moments", "name": "Best day and milestone emails"},
+  {"flag": "summary-lines", "name": "More in the weekly and monthly summaries"},
+  {"flag": "barry-watchers", "name": "Changes Analyst noticed"},
+  {"flag": "bots-widget", "name": "Bots widget"},
+  {"flag": "new-funnels", "name": "New Funnels page"},
+  {"flag": "banner-install-check", "name": "Install check on the dashboard"},
+  {"flag": "monitoring-on-by-default", "name": "Uptime and performance from the first event"},
+  {"flag": "new-search", "name": "New Search page"},
+  {"flag": "setup-flow", "name": "New setup screens"},
+  {"flag": "uptime-module", "name": "New Uptime page"}
+]

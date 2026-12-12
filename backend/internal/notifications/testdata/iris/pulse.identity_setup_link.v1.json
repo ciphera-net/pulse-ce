@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pulse.identity_setup_link.v1",
+  "title": "Setup Link",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string",
+      "description": "sites.domain of the site the person is adding, as stored. The only name this event carries: the workspace name lives in ciphera_id, which pulse-backend cannot read.",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "platform": {
+      "type": "string",
+      "description": "The display name of the site's platform (\"Next.js\", \"WordPress\"), from the fixed list pulse-backend owns, looked up from the platform stored on the site. Absent when Pulse knows none, and the email then says \"your platform\". Never text the person typed: the pattern admits letters, digits, spaces and dots, starting and ending on a letter or digit, so nothing that reads as markup, a quote or a sentence.",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[A-Za-z0-9]([A-Za-z0-9 .]*[A-Za-z0-9])?$"
+    }
+  }
+}

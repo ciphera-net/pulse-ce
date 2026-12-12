@@ -1,0 +1,60 @@
+{
+ "page": {
+  "status": 200,
+  "ms": 974,
+  "error": null,
+  "finalUrl": "https://example.com/"
+ },
+ "requests": [
+  {
+   "host": "example.com",
+   "path": "/",
+   "type": "Document",
+   "scheme": "https"
+  },
+  {
+   "host": "example.com",
+   "path": "/s.js",
+   "type": "Script",
+   "scheme": "https"
+  }
+ ],
+ "requestsDropped": 0,
+ "cookies": [],
+ "cookiesDropped": 0,
+ "globals": {
+  "dataLayer": false,
+  "gtag": false,
+  "ga": false,
+  "google_tag_manager": false,
+  "_paq": false,
+  "Matomo": false,
+  "plausible": false,
+  "fathom": false,
+  "sa_event": false,
+  "umami": false,
+  "pirsch": false,
+  "goatcounter": false,
+  "rybbit": false,
+  "swetrix": false,
+  "posthog": false,
+  "mixpanel": false,
+  "amplitude": false,
+  "heap": false,
+  "hj": false,
+  "clarity": false,
+  "_satellite": false,
+  "s_gi": false,
+  "ym": false,
+  "fbq": false,
+  "ttq": false,
+  "lintrk": false,
+  "twq": false,
+  "pintrk": false,
+  "snaptr": false,
+  "_hsq": false,
+  "pulse": false,
+  "pulseConfig": false
+ },
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.36 Safari/537.36 PulseSiteScanner/1.0 (+https://pulse.ciphera.net/tools/cookie-scanner)"
+}

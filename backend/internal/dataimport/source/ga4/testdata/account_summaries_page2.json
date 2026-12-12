@@ -1,0 +1,17 @@
+{
+  "accountSummaries": [
+    {
+      "name": "accountSummaries/300200200",
+      "account": "accounts/300200200",
+      "displayName": "Side projects",
+      "propertySummaries": [
+        {"property": "properties/333000333", "displayName": "Blog", "propertyType": "PROPERTY_TYPE_ORDINARY", "parent": "accounts/300200200"}
+      ]
+    },
+    {
+      "name": "accountSummaries/300300300",
+      "account": "accounts/300300300",
+      "displayName": "Empty account"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "idsite": 1,
+    "name": "M10 Demo Shop",
+    "description": "",
+    "main_url": "https://m10-demo-shop.example.test",
+    "ts_created": "2026-09-18 00:00:00",
+    "ecommerce": 0,
+    "sitesearch": 1,
+    "sitesearch_keyword_parameters": "",
+    "sitesearch_category_parameters": "",
+    "timezone": "Europe/Brussels",
+    "currency": "USD",
+    "exclude_unknown_urls": 0,
+    "excluded_ips": "",
+    "excluded_parameters": "",
+    "excluded_user_agents": "",
+    "excluded_referrers": "",
+    "group": "",
+    "type": "website",
+    "keep_url_fragment": 0,
+    "timezone_name": "Belgium",
+    "currency_name": "US Dollar"
+  }
+]

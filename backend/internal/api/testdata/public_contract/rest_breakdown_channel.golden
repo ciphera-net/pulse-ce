@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"channel","rows":[{"value":"Unknown","visitors":5,"pageviews":8},{"value":"Organic Search","visitors":3,"pageviews":10},{"value":"Email","visitors":3,"pageviews":4},{"value":"Organic Social","visitors":2,"pageviews":3}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

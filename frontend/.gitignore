@@ -1,0 +1,85 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# auto-generated
+/lib/integration-guides.gen.ts
+/public/build-id.json
+# The web manifest: next.config.ts writes it for the edition it builds (scripts/web-manifest.mjs), since Cloud and the
+# Community Edition name the app differently and both serve public/ as it is.
+/public/manifest.json
+# The import worker, built by `npm run build:worker` (prebuild). Build output on
+# purpose: Next serves public/ from its own image, so committing it could only
+# ever let the file drift from the source it was built from.
+/public/workers/
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# PWA
+public/sw.js
+public/sw 2.js
+public/workbox-*.js
+public/swe-worker-*.js
+
+# git worktrees. pulse-backend ignores these (its .gitignore:38); this repo did
+# not, so a worktree created here showed up as untracked noise and a `git add -A`
+# could commit an entire second checkout of the repo into itself.
+.worktrees/
+
+# Local brainstorm mockups — never tracked
+.superpowers/
+test-results/
+playwright-report/
+
+# Playwright: track the config + the read-only settings smoke suite, but keep
+# other local *.test.ts / *.spec.ts experiments under tests/ untracked.
+tests/*
+!tests/settings-smoke.spec.ts
+!tests/site-settings-save.spec.ts
+!tests/behavior-removal.spec.ts
+!tests/oauth-state-clobber.spec.ts
+!tests/visitors-staging.spec.ts
+!tests/s3-host-only-session.spec.ts
+!tests/callback-failure-staging.spec.ts
+!tests/campaigns-header-smoke.spec.ts
+!tests/interactions-staging-verify.spec.ts
+!tests/support/
+tests/support/*
+!tests/support/login.ts
+!tests/support/console-errors.ts
+!tests/support/base.ts
+
+# Versioned tracking-script build output. Nothing writes it since 07-11-2026 (the version lock
+# went); the line stays so a copy left in an older checkout is never committed.
+dist/scripts/

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 429,
+    "message": "Exhausted property tokens per day. These quota tokens will return tomorrow. To learn more, see https://developers.google.com/analytics/devguides/reporting/data/v1/quotas",
+    "status": "RESOURCE_EXHAUSTED"
+  }
+}

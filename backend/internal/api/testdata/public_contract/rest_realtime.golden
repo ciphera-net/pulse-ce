@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"visitors":7,"top_paths":[{"path":"/home","visitors":5},{"path":"/blog","visitors":2}]},"meta":{"suppressed":false}}

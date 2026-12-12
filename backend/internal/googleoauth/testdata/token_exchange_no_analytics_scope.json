@@ -1,0 +1,7 @@
+{
+  "access_token": "ya29.a0AfB_synthetic-access-token-partial",
+  "expires_in": 3599,
+  "refresh_token": "1//09synthetic-refresh-token-partial",
+  "scope": "openid https://www.googleapis.com/auth/userinfo.email",
+  "token_type": "Bearer"
+}

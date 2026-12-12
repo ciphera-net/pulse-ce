@@ -1,0 +1,58 @@
+<!-- ClickHouse for a small server (Pulse Community Edition, compose.yml). ClickHouse's defaults assume a large
+     machine of its own: caches of several gigabytes, most of the memory for itself, and system log tables that record
+     its own work every second. -->
+<clickhouse>
+    <!-- Warnings and errors to the container's log only, no log files. -->
+    <logger>
+        <level>warning</level>
+        <console>true</console>
+        <log remove="remove"/>
+        <errorlog remove="remove"/>
+    </logger>
+
+    <!-- At most half of the machine's memory. ClickHouse shares the machine with Postgres, the Pulse server and the
+         browser, and a server without swap that runs out of memory stops answering altogether. Past this limit one
+         query fails and the server keeps running; a large GROUP BY moves to disk before it gets there. -->
+    <max_server_memory_usage_to_ram_ratio>0.5</max_server_memory_usage_to_ram_ratio>
+
+    <!-- Background merges and mutations: four threads instead of sixteen, and no new one once they hold a quarter of
+         the memory. When Pulse rebuilds many days of a site's statistics, the cleanup that follows rewrites every
+         month of them; with the defaults it ran on eight months at once and took the whole limit above, so every
+         query failed until it was done. The three pool thresholds below must fit the smaller pool (4 threads x 2
+         tasks each), or ClickHouse refuses to start. -->
+    <background_pool_size>4</background_pool_size>
+    <merges_mutations_memory_usage_to_ram_ratio>0.25</merges_mutations_memory_usage_to_ram_ratio>
+    <merge_tree>
+        <number_of_free_entries_in_pool_to_execute_mutation>6</number_of_free_entries_in_pool_to_execute_mutation>
+        <number_of_free_entries_in_pool_to_lower_max_size_of_merge>2</number_of_free_entries_in_pool_to_lower_max_size_of_merge>
+        <number_of_free_entries_in_pool_to_execute_optimize_entire_partition>6</number_of_free_entries_in_pool_to_execute_optimize_entire_partition>
+    </merge_tree>
+
+    <mark_cache_size>268435456</mark_cache_size>
+    <index_mark_cache_size>67108864</index_mark_cache_size>
+    <uncompressed_cache_size>16777216</uncompressed_cache_size>
+
+    <!-- System log tables that record ClickHouse's own work all the time: its metrics every second, every log line
+         at trace level, stack samples and per-query timings. On a 4 GB server they grew to 4 GB in two idle days,
+         and merging the metric table (some 1,400 columns) asked for more memory than the machine had, every few
+         seconds. Pulse reads none of them. -->
+    <metric_log remove="remove"/>
+    <asynchronous_metric_log remove="remove"/>
+    <query_metric_log remove="remove"/>
+    <latency_log remove="remove"/>
+    <text_log remove="remove"/>
+    <trace_log remove="remove"/>
+    <processors_profile_log remove="remove"/>
+    <query_thread_log remove="remove"/>
+    <query_views_log remove="remove"/>
+    <part_log remove="remove"/>
+    <blob_storage_log remove="remove"/>
+    <opentelemetry_span_log remove="remove"/>
+    <asynchronous_insert_log remove="remove"/>
+    <iceberg_metadata_log remove="remove"/>
+
+    <!-- Kept, for three days: the queries (to find a slow or failed one) and the errors, which write only when
+         something happens. -->
+    <query_log><ttl>event_date + INTERVAL 3 DAY DELETE</ttl></query_log>
+    <error_log><ttl>event_date + INTERVAL 3 DAY DELETE</ttl></error_log>
+</clickhouse>

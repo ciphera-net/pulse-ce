@@ -1,0 +1,508 @@
+{
+  "get_breakdown": {
+    "additionalProperties": false,
+    "properties": {
+      "dimension": {
+        "type": "string"
+      },
+      "filters": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "range": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "rows": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "country": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pageviews": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "visitors": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "visitors",
+            "pageviews"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "site_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "site_id",
+      "dimension",
+      "range",
+      "filters",
+      "rows"
+    ],
+    "type": "object"
+  },
+  "get_daily_series": {
+    "additionalProperties": false,
+    "properties": {
+      "days": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "avg_duration": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "avg_scroll_depth": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "avg_visible_duration": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "bounce_rate": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "date": {
+              "type": "string"
+            },
+            "metrics_withheld": {
+              "type": "boolean"
+            },
+            "pageviews": {
+              "type": "integer"
+            },
+            "visitors": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "date",
+            "visitors",
+            "pageviews",
+            "bounce_rate",
+            "avg_duration",
+            "avg_scroll_depth",
+            "avg_visible_duration",
+            "metrics_withheld"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "min_cell_size": {
+        "type": "integer"
+      },
+      "range": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "site_id": {
+        "type": "string"
+      },
+      "withheld_days": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "site_id",
+      "range",
+      "min_cell_size",
+      "withheld_days",
+      "days"
+    ],
+    "type": "object"
+  },
+  "get_install_snippet": {
+    "additionalProperties": false,
+    "properties": {
+      "domain": {
+        "type": "string"
+      },
+      "install_guide_url": {
+        "type": "string"
+      },
+      "script_options_url": {
+        "type": "string"
+      },
+      "site_id": {
+        "type": "string"
+      },
+      "snippet": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "site_id",
+      "domain",
+      "snippet",
+      "install_guide_url",
+      "script_options_url"
+    ],
+    "type": "object"
+  },
+  "get_realtime": {
+    "additionalProperties": false,
+    "properties": {
+      "min_cell_size": {
+        "type": "integer"
+      },
+      "site_id": {
+        "type": "string"
+      },
+      "top_pages": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "visitors": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "visitors"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "visitors_now": {
+        "type": "integer"
+      },
+      "window_minutes": {
+        "type": "integer"
+      },
+      "withheld_pages": {
+        "type": "integer"
+      },
+      "withheld_visitors": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "site_id",
+      "window_minutes",
+      "visitors_now",
+      "top_pages",
+      "withheld_pages",
+      "withheld_visitors",
+      "min_cell_size"
+    ],
+    "type": "object"
+  },
+  "get_stats": {
+    "additionalProperties": false,
+    "properties": {
+      "avg_duration": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "avg_scroll_depth": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "avg_visible_duration": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "bounce_rate": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "filters": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "min_cell_size": {
+        "type": "integer"
+      },
+      "pageviews": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "range": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "site_id": {
+        "type": "string"
+      },
+      "suppressed": {
+        "type": "boolean"
+      },
+      "visitors": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "site_id",
+      "range",
+      "filters",
+      "suppressed",
+      "min_cell_size",
+      "visitors",
+      "pageviews",
+      "bounce_rate",
+      "avg_duration",
+      "avg_scroll_depth",
+      "avg_visible_duration"
+    ],
+    "type": "object"
+  },
+  "list_sites": {
+    "additionalProperties": false,
+    "properties": {
+      "access": {
+        "additionalProperties": false,
+        "properties": {
+          "all_sites": {
+            "type": "boolean"
+          },
+          "credential": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "credential",
+          "all_sites",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "sites": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "last_event_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "site_id": {
+              "type": "string"
+            },
+            "timezone": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "site_id",
+            "name",
+            "domain",
+            "timezone",
+            "last_event_at"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "sites",
+      "access"
+    ],
+    "type": "object"
+  },
+  "search_docs": {
+    "additionalProperties": false,
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "results": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "excerpt": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "url",
+            "excerpt"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "query",
+      "results"
+    ],
+    "type": "object"
+  }
+}

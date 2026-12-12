@@ -1,0 +1,1 @@
+ALTER TABLE annotations ADD COLUMN IF NOT EXISTS time TEXT;

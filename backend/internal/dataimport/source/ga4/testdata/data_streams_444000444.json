@@ -1,0 +1,10 @@
+{
+  "dataStreams": [
+    {
+      "name": "properties/444000444/dataStreams/77665544",
+      "type": "WEB_DATA_STREAM",
+      "displayName": "old web stream",
+      "webStreamData": {"measurementId": "G-OLD0000001", "defaultUri": "https://site.example:443/"}
+    }
+  ]
+}

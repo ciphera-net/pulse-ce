@@ -1,0 +1,1 @@
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS hide_unknown_locations BOOLEAN DEFAULT FALSE;

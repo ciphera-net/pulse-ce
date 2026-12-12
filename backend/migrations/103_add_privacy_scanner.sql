@@ -1,0 +1,29 @@
+-- * Add privacy scanner tables
+-- * privacy_scan_config: per-site scanner configuration (frequency, enabled, next scan)
+-- * privacy_scan_results: individual scan results (trackers, cookies, headers, score)
+
+CREATE TABLE IF NOT EXISTS privacy_scan_config (
+    site_id UUID PRIMARY KEY REFERENCES sites(id) ON DELETE CASCADE,
+    enabled BOOLEAN NOT NULL DEFAULT false,
+    frequency TEXT NOT NULL DEFAULT 'weekly'
+      CHECK (frequency IN ('daily', 'weekly', 'monthly')),
+    next_scan_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS privacy_scan_results (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    site_id UUID NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+    third_party_scripts JSONB NOT NULL DEFAULT '[]',
+    cookies JSONB NOT NULL DEFAULT '[]',
+    security_headers JSONB NOT NULL DEFAULT '{}',
+    privacy_score INT NOT NULL DEFAULT 0,
+    issues JSONB NOT NULL DEFAULT '[]',
+    triggered_by TEXT NOT NULL DEFAULT 'scheduled'
+      CHECK (triggered_by IN ('scheduled', 'manual')),
+    scanned_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_privacy_results_site_date ON privacy_scan_results (site_id, scanned_at DESC);
+CREATE INDEX IF NOT EXISTS idx_privacy_config_next ON privacy_scan_config (next_scan_at) WHERE enabled = true;

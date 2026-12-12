@@ -1,0 +1,850 @@
+{
+ "page": {
+  "status": 200,
+  "ms": 276,
+  "error": null,
+  "finalUrl": "https://www.theguardian.com/europe"
+ },
+ "requests": [
+  {
+   "host": "www.theguardian.com",
+   "path": "/",
+   "type": "Document",
+   "scheme": "https"
+  },
+  {
+   "host": "www.theguardian.com",
+   "path": "/europe",
+   "type": "Document",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/polyfill.io/v3/polyfill.min.js",
+   "type": "Fetch",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/frameworks.client.web.d4864592db0ae9c44631.js",
+   "type": "Fetch",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHeadline-Bold.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textegyptian/noalts-not-hinted/GuardianTextEgyptian-Regular.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/index.client.web.7f9957d58fa3b1c84cc3.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/commercial/7e411f233865ddc9ade8/graun.standalone.commercial.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/css/print.css",
+   "type": "Stylesheet",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/53ac3eb2cb6dc9001ada3ba916d998589415975e/164_0_1827_1462/master/1827.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/uploads/2025/07/04/Joseph_de_Weck,_L.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/7d4e303fcd39d077eed325014feb8076e2ba95b8/1088_1317_3161_3161/master/3161.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/a77c8de5bdf81795f14f97dcf37b4513b065f61c/0_21_4690_3751/master/4690.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/eab76eab47acbea94d14ab5fa07f87f02beeba11/0_433_9126_9126/master/9126.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/uploads/2017/10/09/Rafael-Behr,-L.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textsans/noalts-not-hinted/GuardianTextSans-Regular.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textsans/noalts-not-hinted/GuardianTextSans-Bold.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHeadline-Medium.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textsans/noalts-not-hinted/GuardianTextSans-Regular.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textsans/latin1-not-hinted/GuardianTextSans-Bold.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHeadline-Medium.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/74ea5af6d2da16d80eca867a35183ae07fb370fa/193_0_2247_1798/master/2247.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/7d77c54195f7b397538e1cb5a33330d71f2313cd/213_0_3338_2670/master/3338.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/4c0e0bace2884a78c9689620fba6fdcc289cc848/0_161_4710_3767/master/4710.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/3c48972bd53bc9a25bae4884014f89108084ef40/0_0_2399_1920/master/2399.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/b87faa30dad81d79ca777370ca87142fa1c12506/0_1_5000_3998/master/5000.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textsans/latin1-not-hinted/GuardianTextSans-Regular.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-textsans/latin1-not-hinted/GuardianTextSans-Bold.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-headline/latin1-not-hinted/GHGuardianHeadline-Medium.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/650490cd509a45badf59867145f4c6c60f45042e/1164_463_2347_1878/master/2347.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/816275a0a43fa64f851c6b53a9e122dffb68b2ec/553_323_2541_2034/master/2541.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/abeeafd32bdb6067b08f8bd18f29bd20b67aa518/730_0_3669_2936/master/3669.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/f0267f7910cf541bbc76968089e75bbe1f13ba20/644_0_6444_5156/master/6444.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/uploads/2026/11/18/Nestor_Uriarte.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/uploads/2017/10/06/Arwa_Mahdawi,_L.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/uploads/2017/10/09/Sean-Ingle,-L.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-headline/latin1-not-hinted/GHGuardianHeadline-Bold.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/1603523bf8c6461d87a066971033640bd7ea29e8/287_0_3857_3086/master/3857.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/static/frontend/fonts/guardian-headline/latin1-not-hinted/GHGuardianHeadline-Bold.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/2aa451fbc6fc98185cf9fc5724bc04a9cb752af6/385_0_4167_3333/master/4167.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/6e5a29c7eca532972acd84fbc2e216578b83f9c2/0_99_2536_2029/master/2536.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/fcbdd13eb87efed150c236b2d6160a6fe219474e/435_0_5001_4000/master/5001.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "i.guim.co.uk",
+   "path": "/img/media/7fcb47ab833dde932033fd4106c1d1caf339bb6c/543_0_5428_4343/master/5428.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/5030.client.web.b26805339698f445f3e4.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2726.client.web.c068ddae84ab64a4bded.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2075.client.web.2c58b89524f821d58c8b.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/767.client.web.12ba7e75545d4fddeb4d.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/9001.client.web.f3ca6aab0280ac79c200.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/Metrics-island.client.web.b0bc4ac52962473efcd1.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/SetABTests-island.client.web.2a75f92b2ddc14f9c411.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/SetAdTargeting-island.client.web.d321df7411a330a418d9.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2972.client.web.216295b269b527224b86.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/4042.client.web.1200d822bca954a49be2.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2203.client.web.b171da938fb5066863a7.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/3632.client.web.bec5ee0fdca68503f7e7.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/TopBar-island.client.web.1f74774511dc4146e559.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/5524.client.web.f7f310241c563e0193e1.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/6743.client.web.a3edc401d93db193628a.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/Titlepiece-island.client.web.a82e7eae7eddbb2cc4d8.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "ophan.theguardian.com",
+   "path": "/img/1",
+   "type": "XHR",
+   "scheme": "https"
+  },
+  {
+   "host": "ophan.theguardian.com",
+   "path": "/img/2",
+   "type": "XHR",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/unified/wrapperMessagingWithoutDetection.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/1771.client.web.7419c5bd52ad30b561ce.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/8252.client.web.c5051a4227e53dd30949.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2130.client.web.ecd3511ec1d0333a6407.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2667.client.web.1621764e85a2ca8fd0bb.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/765.client.web.906aeba149e537e283a5.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/8818.client.web.7ecd096ce57095456729.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/6090.client.web.62f80440b1224a294d13.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/734.client.web.80032576f27825a7c498.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/7657.client.web.031628334948a27de072.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/3588.client.web.0b586e4bafc5bdc6b7e2.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/3793.client.web.e16f2115a5c1bbd68649.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/ScrollableHighlights-island.client.web.b1212cbd4ee3695b151f.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/PulsingDot-island.client.web.f599cac009bee7967dec.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/6696.client.web.9dd652ba47da5cf08b47.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/DirectoryPageNav-island.client.web.2973d6ad9cdb7faece45.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/8075.client.web.1f30e7ebcc8a12747c8c.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/8526.client.web.41a8a905bfa25181b641.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/9585.client.web.30de14e2f7308c16de73.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/7454.client.web.f16dea043ed4c1365a37.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/6639.client.web.4b6a67a1aa019ea0b1b4.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/2474.client.web.6846ad95c8908b0e500c.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/3030.client.web.19bedbeb61bb9d0ba902.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/7427.client.web.ff1fe49965e2acb13f40.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/SlideshowCarousel-island.client.web.16cd5ae7556e9001d3db.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/4501.client.web.d27f246692f7989805e5.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/AlreadyVisited-island.client.web.abdc9e3270bd5f51ea2c.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/FocusStyles-island.client.web.580505e8274994442b01.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/ShowHideContainers-island.client.web.e330579d13b07892d3ca.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/BrazeMessaging-island.client.web.31907973ded81a753d76.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/ReaderRevenueDev-island.client.web.f51a4c2e88c30c2fa9cd.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/GoogleOneTap-island.client.web.154f0f6d3344fca7fb14.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/EditionSwitcherBanner-island.client.web.ba41004d97fd8dcff21f.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/9711.client.web.ab285f8dda843b0bcd28.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/7903.client.web.d6c20c5cce204a089fd6.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "assets.guim.co.uk",
+   "path": "/assets/StickyBottomBanner-island.client.web.8addcce5e9ee604117ab.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/wrapper/v2/meta-data",
+   "type": "XHR",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/unified/4.41.0/gdpr-tcf.e7290277d588e0de9bb9.bundle.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/wrapper/v2/messages",
+   "type": "XHR",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/wrapper/v2/pv-data",
+   "type": "XHR",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/index.html",
+   "type": "Document",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/Notice.9cce2.css",
+   "type": "Stylesheet",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/polyfills.01516.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/Notice.fcfb9.js",
+   "type": "Script",
+   "scheme": "https"
+  },
+  {
+   "host": "sourcepoint.theguardian.com",
+   "path": "/consent/tcfv2/vendor-list/categories",
+   "type": "XHR",
+   "scheme": "https"
+  },
+  {
+   "host": "media.guim.co.uk",
+   "path": "/8c1c22e152b853e10ff3e1511aa2da58ee04351b/0_0_512_512/512.png",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "media.guim.co.uk",
+   "path": "/843ea07704db2a72afc0f835b7b2d4beafc189df/0_0_512_512/140.jpg",
+   "type": "Image",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GHGuardianHeadline/GHGuardianHeadline-Bold.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextEgyptianWeb/GuardianTextEgyptianWeb-Regular.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextEgyptianWeb/GuardianTextEgyptianWeb-Bold.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextSansWeb/GuardianTextSansWeb-Regular.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextSansWeb/GuardianTextSansWeb-Bold.woff2",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GHGuardianHeadline/GHGuardianHeadline-Bold.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextEgyptianWeb/GuardianTextEgyptianWeb-Regular.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextEgyptianWeb/GuardianTextEgyptianWeb-Bold.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextSansWeb/GuardianTextSansWeb-Regular.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextSansWeb/GuardianTextSansWeb-Bold.woff",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GHGuardianHeadline/GHGuardianHeadline-Bold.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextEgyptianWeb/GuardianTextEgyptianWeb-Regular.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextEgyptianWeb/GuardianTextEgyptianWeb-Bold.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextSansWeb/GuardianTextSansWeb-Regular.ttf",
+   "type": "Font",
+   "scheme": "https"
+  },
+  {
+   "host": "interactive.guim.co.uk",
+   "path": "/fonts/guss-webfonts/GuardianTextSansWeb/GuardianTextSansWeb-Bold.ttf",
+   "type": "Font",
+   "scheme": "https"
+  }
+ ],
+ "requestsDropped": 0,
+ "cookies": [
+  {
+   "name": "gu_client_ab_tests",
+   "domain": ".theguardian.com",
+   "path": "/",
+   "expires": 1797599045,
+   "secure": true,
+   "httpOnly": false,
+   "sameSite": ""
+  },
+  {
+   "name": "gu_v2_mvt_id",
+   "domain": ".theguardian.com",
+   "path": "/",
+   "expires": 1802783045,
+   "secure": true,
+   "httpOnly": false,
+   "sameSite": ""
+  },
+  {
+   "name": "GU_mvt_id",
+   "domain": ".theguardian.com",
+   "path": "/",
+   "expires": 1802783045,
+   "secure": true,
+   "httpOnly": false,
+   "sameSite": ""
+  },
+  {
+   "name": "GU_geo_country",
+   "domain": "www.theguardian.com",
+   "path": "/",
+   "expires": -1,
+   "secure": true,
+   "httpOnly": false,
+   "sameSite": ""
+  },
+  {
+   "name": "bwid",
+   "domain": ".theguardian.com",
+   "path": "/",
+   "expires": 1826543046,
+   "secure": true,
+   "httpOnly": false,
+   "sameSite": "None"
+  },
+  {
+   "name": "bwid_withoutSameSiteForIncompatibleClients",
+   "domain": ".theguardian.com",
+   "path": "/",
+   "expires": 1826543046,
+   "secure": true,
+   "httpOnly": true,
+   "sameSite": ""
+  },
+  {
+   "name": "consentUUID",
+   "domain": ".theguardian.com",
+   "path": "/",
+   "expires": 1826543046,
+   "secure": true,
+   "httpOnly": false,
+   "sameSite": "None"
+  }
+ ],
+ "cookiesDropped": 0,
+ "globals": {
+  "dataLayer": false,
+  "gtag": false,
+  "ga": false,
+  "google_tag_manager": false,
+  "_paq": false,
+  "Matomo": false,
+  "plausible": false,
+  "fathom": false,
+  "sa_event": false,
+  "umami": false,
+  "pirsch": false,
+  "goatcounter": false,
+  "rybbit": false,
+  "swetrix": false,
+  "posthog": false,
+  "mixpanel": false,
+  "amplitude": false,
+  "heap": false,
+  "hj": false,
+  "clarity": false,
+  "_satellite": false,
+  "s_gi": false,
+  "ym": false,
+  "fbq": false,
+  "ttq": false,
+  "lintrk": false,
+  "twq": false,
+  "pintrk": false,
+  "snaptr": false,
+  "_hsq": false,
+  "pulse": false,
+  "pulseConfig": false
+ },
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.36 Safari/537.36 PulseSiteScanner/1.0 (+https://pulse.ciphera.net/tools/cookie-scanner)"
+}

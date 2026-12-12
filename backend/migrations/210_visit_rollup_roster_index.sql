@@ -1,0 +1,87 @@
+-- 210_visit_rollup_roster_index.sql — PULSE-182 Lane V follow-up: the index ListVisitors'
+-- full-roster scan needs and does not have.
+--
+-- ROOT CAUSE, measured with EXPLAIN (ANALYZE, BUFFERS) against a generated fixture shaped
+-- like the reported customer (4.5M visit_rollup rows / 3,000,000 distinct vkeys across a
+-- 30-day window; local Postgres 16, not production):
+--
+-- ListVisitors' "closed" CTE (internal/database/visitors.go) has NO `vkey` predicate — it is
+-- "every visitor active in this date range", not "this one visitor" — so it is the one query
+-- on this surface (unlike GetVisitorProfile/ListVisitorVisits/VisitorAttributes, all of which
+-- filter `vkey = $X` / `= ANY(...)`) that cannot seek with idx_visit_rollup_vkey
+-- (site_id, vkey, date). `vkey` leads that index, so for a date-range-only lookup Postgres
+-- can only apply the date range as a per-entry index condition while still walking every leaf
+-- entry this site has ever written — its WHOLE retention window, not the requested range —
+-- because nothing before `date` in the index key narrows which leaf pages are visited. This
+-- was confirmed directly: with the current 30-day window plus 750k rows of OLDER history
+-- added outside it, a query asking for only the 2 most recent days still forced a full
+-- `idx_visit_rollup_vkey` scan touching the same ~3.2M buffers as scanning the whole table,
+-- while the SAME query against the new index below (once selectivity favoured an index over a
+-- seq scan) touched ~10K buffers and returned ONLY the 300K qualifying rows with zero rows
+-- discarded by a post-filter.
+--
+-- Every site defaults to 6 months of retention (sites.data_retention_months), so for any
+-- site that has been live more than a query's own window — the overwhelmingly common case,
+-- and certainly true of a customer measured at 10M pageviews/month — a 7d or 30d roster
+-- request is a small, selective fraction of what idx_visit_rollup_vkey forces it to scan. The
+-- newer the site (or the shorter its retention), the smaller this fix's win, converging to
+-- zero for a site whose entire history fits inside the requested window — there, every row in
+-- the table is a candidate regardless of index, and Postgres correctly prefers a sequential
+-- scan over either index; that floor (aggregating every distinct visitor in the window before
+-- ORDER BY/LIMIT can run) is not something an index can remove, and is not what this migration
+-- claims to fix — see the lane's report for the two restructurings tried against THAT floor
+-- (the window-function pager total, and reusing the aggregate via a twice-referenced CTE) and
+-- why both were measured no better than what ships today and were not applied.
+--
+-- idx_visit_rollup_vkey stays: GetVisitorProfile, ListVisitorVisits and VisitorAttributes all
+-- filter `vkey = $X` / `vkey = ANY(...)` FIRST, which is exactly the shape that index already
+-- serves — confirmed on the same fixture at 3-10ms regardless of table size, so none of the
+-- three needed a change here.
+--
+-- This index puts `date` ahead of `vkey`, matching the PRIMARY KEY's own (site_id, date, …)
+-- prefix, so the range predicate genuinely prunes the scan to the requested days; `vkey`
+-- trailing still gives the GROUP BY a presorted stream per day, which the bare PK
+-- (site_id, date, session_id, visit_no) does not.
+--
+-- SIZE, measured on the fixture above (not production): idx_visit_rollup_vkey sat at 922MB
+-- for 5,236,673 rows (a table grown incrementally across many INSERTs, so expect some bloat);
+-- a FRESH build of this index over the same rows was 279MB. Re-measure against the real
+-- table's actual row count and ANALYZE stats before relying on either figure — this is a
+-- same-shape three-column btree, so its steady-state size should track idx_visit_rollup_vkey's
+-- own (`SELECT pg_size_pretty(pg_relation_size('idx_visit_rollup_vkey'))`), not the number
+-- above.
+--
+-- CREATE INDEX CONCURRENTLY is NOT available through cmd/migrate: it wraps every file in one
+-- transaction (see 125_idx_events_visible.sql and 194_mcp_oauth_usage_index.sql, which hit the
+-- same limit), and CONCURRENTLY cannot run inside any transaction block — this is true no
+-- matter what this file's own SQL says, because `db.Begin()` runs before this file's content
+-- is ever executed. So, same as 125 and 194: this is a plain `CREATE INDEX` in its own
+-- migration file. visit_rollup is not partitioned, so the build takes a SHARE lock (as 194
+-- documents for api_key_usage; 125's ACCESS EXCLUSIVE note is about the partitioned events
+-- table): reads (ListVisitors, the profile) keep working, and the rollup writer's and any
+-- self-heal's INSERT/UPDATE/DELETE on visit_rollup wait for the build.
+--
+-- Measured on production 01-10-2026 ~22:00 UTC: visit_rollup is 86 MB in total (indexes
+-- included), so the build holds that SHARE lock for seconds.
+--
+-- visit_rollup is migration 208's table (01-10-2026) — on most sites, cheap today, same as
+-- 125's and 194's tables were. It is NOT cheap on the specific 10M-pageview/month customer
+-- this migration exists for, whose backfill has already run. An operator applying this to
+-- that site's production database should instead run the CONCURRENTLY form BY HAND, outside
+-- `cmd/migrate`, ahead of (or instead of) a routine `go run ./cmd/migrate`:
+--
+--   CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_visit_rollup_site_date_vkey
+--       ON visit_rollup (site_id, date, vkey);
+--
+-- and verify it is valid (`\d visit_rollup` / `SELECT indisvalid FROM pg_index WHERE
+-- indexrelid = 'idx_visit_rollup_site_date_vkey'::regclass` — CONCURRENTLY leaves an INVALID,
+-- unusable index behind if it is interrupted, and that is silent until checked) before the
+-- next `cmd/migrate` run, whose own `CREATE INDEX IF NOT EXISTS` will then see the index
+-- already exists and no-op instead of taking the blocking path below.
+--
+-- ROLLBACK. rollback/210_rollback_visit_rollup_roster_index.sql drops the index.
+
+SET lock_timeout = '5s';
+
+CREATE INDEX IF NOT EXISTS idx_visit_rollup_site_date_vkey
+    ON visit_rollup (site_id, date, vkey);

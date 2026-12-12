@@ -1,0 +1,148 @@
+# The Community Edition on one server (an internal note §20, item 6):
+# Pulse, Postgres, ClickHouse and Valkey (the service named redis), with Caddy in front for HTTPS on PULSE_DOMAIN.
+# setup.sh writes .env (the domain, an email for the certificate, SECRET_KEY, the two database passwords and the setup
+# code) and runs `docker compose up -d`. The pulse service reads all of .env (env_file), SETUP_CODE included.
+# Every image is pinned to its multi-arch digest.
+name: pulse
+
+# Every service's log is capped at 5 files of 10 MB (50 MB a container). Docker keeps a container's log forever by
+# default, and the server writes one line for every request it answers, so an uncapped log fills the disk in time.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  pulse:
+    image: ghcr.io/ciphera-net/pulse-ce:${PULSE_VERSION:-1}
+    restart: unless-stopped
+    logging: *logging
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://pulse:${POSTGRES_PASSWORD:?set in .env}@postgres:5432/pulse?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      CLICKHOUSE_ADDR: clickhouse:9000
+      CLICKHOUSE_USERNAME: pulse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?set in .env}
+    networks: [edge, stores, browser]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: pulse
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [stores]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulse -d pulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  clickhouse:
+    # The pinned ClickHouse with the small-server settings built in (clickhouse/Dockerfile).
+    image: ghcr.io/ciphera-net/pulse-ce-clickhouse:${PULSE_VERSION:-1}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      # One login for everything the server does in ClickHouse; the server creates no other user.
+      CLICKHOUSE_USER: pulse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?set in .env}
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+    networks: [stores]
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping | grep -q Ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Valkey 8 (8.1.13 at this digest), the open-source fork of Redis: the service keeps the name redis, as does
+  # REDIS_URL, after the protocol both speak. The visitor day keys live here and must never reach a disk: no snapshot,
+  # no append-only file, no volume, and no command arguments in a crash report (internal/identitykey). A restart starts
+  # the day's ids afresh, as in Cloud.
+  redis:
+    image: valkey/valkey:8-alpine@sha256:bed06242130285d540e3ab29a3a4128b72a05aeef0753d89320d5c1bd9a3998f
+    restart: unless-stopped
+    logging: *logging
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--hide-user-data-from-log", "yes",
+              "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [stores]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      PULSE_DOMAIN: ${PULSE_DOMAIN:?set in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+    depends_on:
+      - pulse
+
+  # The page pictures and the install check (COMPOSE_PROFILES=browser, which setup.sh sets on x86_64 and arm64
+  # servers). One runner per mode. They load any address a site is added with, so they sit
+  # on a network of their own with the server only and cannot reach Postgres, ClickHouse or Redis.
+  pulse-runner:
+    profiles: [browser]
+    image: ghcr.io/ciphera-net/pulse-ce-runner:${PULSE_VERSION:-1}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      RUNNER_MODE: lighthouse
+      LIGHTHOUSE_RUNNER_TOKEN: ${LIGHTHOUSE_RUNNER_TOKEN:-}
+      # Chrome's every request through the runner's own proxy, which refuses any address that is not public
+      # (runner/egress-proxy.mjs): this network has no firewall that would.
+      RUNNER_EGRESS_PROXY: "on"
+    networks: [browser]
+
+  pulse-runner-picture:
+    profiles: [browser]
+    image: ghcr.io/ciphera-net/pulse-ce-runner:${PULSE_VERSION:-1}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      RUNNER_MODE: picture
+      PICTURE_RUNNER_TOKEN: ${PICTURE_RUNNER_TOKEN:-}
+      RUNNER_EGRESS_PROXY: "on"
+    networks: [browser]
+
+networks:
+  edge:
+  stores:
+  browser:
+
+volumes:
+  postgres-data:
+  clickhouse-data:
+  caddy-data:
+  caddy-config:

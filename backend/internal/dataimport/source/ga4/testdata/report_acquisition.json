@@ -1,0 +1,337 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "date"
+  },
+  {
+   "name": "sessionSource"
+  },
+  {
+   "name": "sessionMedium"
+  },
+  {
+   "name": "sessionCampaignName"
+  },
+  {
+   "name": "sessionDefaultChannelGroup"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "totalUsers",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "sessions",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "screenPageViews",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "(direct)"
+    },
+    {
+     "value": "(none)"
+    },
+    {
+     "value": "(direct)"
+    },
+    {
+     "value": "Direct"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "2"
+    },
+    {
+     "value": "2"
+    },
+    {
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260105"
+    },
+    {
+     "value": "google"
+    },
+    {
+     "value": "organic"
+    },
+    {
+     "value": "(organic)"
+    },
+    {
+     "value": "Organic Search"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "google"
+    },
+    {
+     "value": "cpc"
+    },
+    {
+     "value": "brand"
+    },
+    {
+     "value": "Paid Search"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "newsletter"
+    },
+    {
+     "value": "e-mail"
+    },
+    {
+     "value": "spring-sale"
+    },
+    {
+     "value": "Email"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "news.ycombinator.com"
+    },
+    {
+     "value": "referral"
+    },
+    {
+     "value": "(referral)"
+    },
+    {
+     "value": "Referral"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260106"
+    },
+    {
+     "value": "news.ycombinator.com"
+    },
+    {
+     "value": "referral"
+    },
+    {
+     "value": "(referral)"
+    },
+    {
+     "value": "Organic Social"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260107"
+    },
+    {
+     "value": "chatgpt.com"
+    },
+    {
+     "value": "referral"
+    },
+    {
+     "value": "(referral)"
+    },
+    {
+     "value": "Referral"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "2"
+    },
+    {
+     "value": "2"
+    },
+    {
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260107"
+    },
+    {
+     "value": "bing"
+    },
+    {
+     "value": "organic"
+    },
+    {
+     "value": "(organic)"
+    },
+    {
+     "value": "Organic Search"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "20260107"
+    },
+    {
+     "value": "site.example"
+    },
+    {
+     "value": "referral"
+    },
+    {
+     "value": "(referral)"
+    },
+    {
+     "value": "Referral"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "1"
+    }
+   ]
+  }
+ ],
+ "rowCount": 9,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "propertyQuota": {
+  "tokensPerDay": {
+   "consumed": 1000,
+   "remaining": 199000
+  },
+  "tokensPerHour": {
+   "consumed": 2000,
+   "remaining": 38000
+  },
+  "concurrentRequests": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "serverErrorsPerProjectPerHour": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "potentiallyThresholdedRequestsPerHour": {
+   "consumed": 0,
+   "remaining": 120
+  },
+  "tokensPerProjectPerHour": {
+   "consumed": 500,
+   "remaining": 13500
+  }
+ },
+ "kind": "analyticsData#runReport"
+}

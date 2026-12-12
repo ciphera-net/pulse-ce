@@ -1,0 +1,182 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "eventName"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "totalUsers",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "sessions",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "screenPageViews",
+   "type": "TYPE_INTEGER"
+  },
+  {
+   "name": "eventCount",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "page_view"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "180"
+    },
+    {
+     "value": "240"
+    },
+    {
+     "value": "700"
+    },
+    {
+     "value": "700"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "session_start"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "200"
+    },
+    {
+     "value": "300"
+    },
+    {
+     "value": "0"
+    },
+    {
+     "value": "300"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "first_visit"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "150"
+    },
+    {
+     "value": "150"
+    },
+    {
+     "value": "0"
+    },
+    {
+     "value": "150"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "user_engagement"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "160"
+    },
+    {
+     "value": "250"
+    },
+    {
+     "value": "0"
+    },
+    {
+     "value": "260"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "click"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "30"
+    },
+    {
+     "value": "35"
+    },
+    {
+     "value": "0"
+    },
+    {
+     "value": "40"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "sign_up"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "11"
+    },
+    {
+     "value": "12"
+    },
+    {
+     "value": "0"
+    },
+    {
+     "value": "12"
+    }
+   ]
+  }
+ ],
+ "totals": [
+  {
+   "dimensionValues": [
+    {
+     "value": "RESERVED_TOTAL"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "250"
+    },
+    {
+     "value": "300"
+    },
+    {
+     "value": "700"
+    },
+    {
+     "value": "1462"
+    }
+   ]
+  }
+ ],
+ "rowCount": 6,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "kind": "analyticsData#runReport"
+}

@@ -1,0 +1,109 @@
+{
+ "dimensionHeaders": [
+  {
+   "name": "hostName"
+  }
+ ],
+ "metricHeaders": [
+  {
+   "name": "screenPageViews",
+   "type": "TYPE_INTEGER"
+  }
+ ],
+ "rows": [
+  {
+   "dimensionValues": [
+    {
+     "value": "www.site.example"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "800"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "site.example"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "150"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "staging.site.example"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "40"
+    }
+   ]
+  },
+  {
+   "dimensionValues": [
+    {
+     "value": "translate.goog"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "10"
+    }
+   ]
+  }
+ ],
+ "rowCount": 4,
+ "metadata": {
+  "currencyCode": "EUR",
+  "timeZone": "Europe/Brussels"
+ },
+ "propertyQuota": {
+  "tokensPerDay": {
+   "consumed": 1000,
+   "remaining": 199000
+  },
+  "tokensPerHour": {
+   "consumed": 2000,
+   "remaining": 38000
+  },
+  "concurrentRequests": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "serverErrorsPerProjectPerHour": {
+   "consumed": 0,
+   "remaining": 10
+  },
+  "potentiallyThresholdedRequestsPerHour": {
+   "consumed": 0,
+   "remaining": 120
+  },
+  "tokensPerProjectPerHour": {
+   "consumed": 500,
+   "remaining": 13500
+  }
+ },
+ "kind": "analyticsData#runReport",
+ "totals": [
+  {
+   "dimensionValues": [
+    {
+     "value": "RESERVED_TOTAL"
+    }
+   ],
+   "metricValues": [
+    {
+     "value": "1000"
+    }
+   ]
+  }
+ ]
+}

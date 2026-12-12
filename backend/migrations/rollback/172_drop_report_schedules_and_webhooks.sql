@@ -1,0 +1,15 @@
+-- Rollback for 172: NOT a re-create from DDL, for the same reason 171's is
+-- not. The durable restore path for both tables is the M3 snapshot (spec
+-- §12.2): CREATE TABLE public.x AS TABLE notif_snapshot_31_08_2026.x, then
+-- re-create the FK/index sets from their original migrations (report_schedules
+-- from 044/045/058, notification_webhooks from 092, all kept verbatim there),
+-- then redeploy the pre-Phase-7 sha — which is also what puts the
+-- 'reports.manage' string back in the catalogue that reads it.
+--
+-- Restoring the permission WITHOUT that redeploy is not useful: the string
+-- would sit in organization_roles gating four routes this image does not
+-- mount. Nothing in this file re-adds it for that reason.
+--
+-- This file intentionally refuses to fabricate empty tables: an empty
+-- report_schedules that LOOKS restored is worse than an absent one.
+SELECT 1; -- no-op; see the snapshot-restore procedure above

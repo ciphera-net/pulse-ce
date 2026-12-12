@@ -1,0 +1,31 @@
+-- 163_visitor_identity.sql — the unique-visitor identity column.
+-- Visitor identity rebuild, decisions 26-08-2026
+-- (an internal note; audit:
+-- an internal note).
+--
+-- WHY. "Unique visitors" was COUNT(DISTINCT session_id), and session_id rotates every
+-- day — so every multi-day range counted a returning person once per day (measured:
+-- one person = 97 of 159 "visitors" in a 30-day view). visitor_id is a second,
+-- monthly-rotating hash of the same inputs (site-local month salt ‖ domain ‖ ip ‖ ua),
+-- computed at ingest next to session_id. Multi-day range totals and dimension
+-- breakdowns dedup on COALESCE(visitor_id, session_id); per-day buckets, daily_stats,
+-- realtime and Cerberus stay on session_id (inside one site-local day the two churn
+-- identically, so per-day counts are already correct).
+--
+-- NULL semantics: NULL = "row ingested before this rebuild". The hash needs the client
+-- IP, which IPWiperMiddleware destroys after ingest and which is NEVER stored, so a
+-- backfill is impossible — not skipped, impossible. Read paths COALESCE to session_id
+-- for those rows (they keep the old per-day dedup semantics, per row). Measure
+-- post-deploy coverage from the ROLLOUT timestamp, never now()-interval (the ja4
+-- lesson: a relative window counts pre-deploy rows that structurally cannot carry the
+-- column).
+--
+-- quarantined_events carries the column too so the lossless quarantine round-trip
+-- (migration 118, EventSharedNames) moves it with the row in both directions.
+--
+-- No index: every visitor-count query scans by (site_id, timestamp) first and
+-- aggregates the scanned rows; at current volumes visitor_id needs no index of its
+-- own. Revisit only with EXPLAIN evidence.
+
+ALTER TABLE events ADD COLUMN IF NOT EXISTS visitor_id TEXT;
+ALTER TABLE quarantined_events ADD COLUMN IF NOT EXISTS visitor_id TEXT;

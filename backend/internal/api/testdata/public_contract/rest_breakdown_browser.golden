@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"browser","rows":[{"value":"Firefox","visitors":7,"pageviews":15},{"value":"Safari","visitors":4,"pageviews":7},{"value":"Chrome","visitors":2,"pageviews":3}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

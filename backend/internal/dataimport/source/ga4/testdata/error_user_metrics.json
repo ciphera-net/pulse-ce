@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 403,
+    "message": "User metrics are disabled for this property. To query user metrics such as totalUsers, enable user metric reporting in the property's Data Settings.",
+    "status": "PERMISSION_DENIED"
+  }
+}

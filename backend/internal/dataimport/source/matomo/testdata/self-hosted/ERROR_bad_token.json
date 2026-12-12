@@ -1,0 +1,4 @@
+{
+  "result": "error",
+  "message": "Unable to authenticate with the provided token. It is either invalid or expired."
+}

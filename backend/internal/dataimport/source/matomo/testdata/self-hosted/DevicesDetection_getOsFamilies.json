@@ -1,0 +1,452 @@
+{
+  "2026-09-19": [
+    {
+      "label": "Android",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "500",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/AND.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "5",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "359",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    },
+    {
+      "label": "Windows",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "222",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/WIN.png"
+    },
+    {
+      "label": "Bot",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "364",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/UNK.png"
+    },
+    {
+      "label": "GNU/Linux",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "132",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/LIN.png"
+    }
+  ],
+  "2026-09-20": [
+    {
+      "label": "Windows",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "7",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "481",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/WIN.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "482",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    },
+    {
+      "label": "GNU/Linux",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "3",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "231",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/LIN.png"
+    },
+    {
+      "label": "Mac",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "124",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/MAC.png"
+    }
+  ],
+  "2026-09-21": [
+    {
+      "label": "Android",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "499",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/AND.png"
+    },
+    {
+      "label": "Bot",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "362",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/UNK.png"
+    },
+    {
+      "label": "GNU/Linux",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "104",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/LIN.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    },
+    {
+      "label": "Mac",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/MAC.png"
+    },
+    {
+      "label": "Windows",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "3",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "240",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/WIN.png"
+    }
+  ],
+  "2026-09-22": [
+    {
+      "label": "Mac",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "357",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/MAC.png"
+    },
+    {
+      "label": "Android",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "220",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/AND.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "368",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    }
+  ],
+  "2026-09-23": [
+    {
+      "label": "Mac",
+      "nb_uniq_visitors": 4,
+      "nb_visits": 4,
+      "nb_actions": "9",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "625",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/MAC.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "377",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    },
+    {
+      "label": "Bot",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "3",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "246",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/UNK.png"
+    }
+  ],
+  "2026-09-24": [
+    {
+      "label": "Mac",
+      "nb_uniq_visitors": 4,
+      "nb_visits": 4,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "478",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/MAC.png"
+    },
+    {
+      "label": "Android",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/AND.png"
+    },
+    {
+      "label": "GNU/Linux",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/LIN.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "3",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "240",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    }
+  ],
+  "2026-09-25": [
+    {
+      "label": "Android",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "582",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/AND.png"
+    },
+    {
+      "label": "GNU/Linux",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "490",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/LIN.png"
+    },
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "137",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    }
+  ],
+  "2026-09-26": [
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "562",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    },
+    {
+      "label": "GNU/Linux",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "5",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "379",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/LIN.png"
+    },
+    {
+      "label": "Windows",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/WIN.png"
+    }
+  ],
+  "2026-09-27": [
+    {
+      "label": "iOS",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": 6,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 1,
+      "bounce_count": 2,
+      "nb_visits_converted": 0,
+      "logo": "plugins/Morpheus/icons/dist/os/IOS.png"
+    },
+    {
+      "label": "Bot",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "360",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/UNK.png"
+    },
+    {
+      "label": "Mac",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "376",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/MAC.png"
+    },
+    {
+      "label": "Android",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/AND.png"
+    },
+    {
+      "label": "Windows",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "1",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/os/WIN.png"
+    }
+  ]
+}

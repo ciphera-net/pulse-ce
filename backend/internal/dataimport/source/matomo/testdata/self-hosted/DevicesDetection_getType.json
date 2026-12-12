@@ -1,0 +1,978 @@
+{
+  "2026-09-19": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "354",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "500",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "5",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "359",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Unknown",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "364",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/devices/unknown.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-20": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 5,
+      "nb_visits": 5,
+      "nb_actions": "12",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "836",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "482",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_visits": 0,
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-21": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "344",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "7",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "499",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Unknown",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "4",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "362",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/devices/unknown.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_visits": 0,
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-22": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "357",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "588",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_visits": 0,
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-23": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 4,
+      "nb_visits": 4,
+      "nb_actions": "9",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "625",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "377",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Unknown",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "3",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "246",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/devices/unknown.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_visits": 0,
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-24": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 5,
+      "nb_visits": 5,
+      "nb_actions": "9",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "478",
+      "bounce_count": "3",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "3",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "240",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-25": [
+    {
+      "label": "Smartphone",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "582",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "490",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "2",
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": "137",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-26": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 4,
+      "nb_visits": 4,
+      "nb_actions": "7",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "379",
+      "bounce_count": "3",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": "562",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_visits": 0,
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ],
+  "2026-09-27": [
+    {
+      "label": "Desktop",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "377",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==desktop",
+      "logo": "plugins/Morpheus/icons/dist/devices/desktop.png"
+    },
+    {
+      "label": "Smartphone",
+      "nb_uniq_visitors": 3,
+      "nb_visits": 3,
+      "nb_actions": "6",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "1",
+      "bounce_count": "2",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==smartphone",
+      "logo": "plugins/Morpheus/icons/dist/devices/smartphone.png"
+    },
+    {
+      "label": "Unknown",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": "8",
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": "360",
+      "bounce_count": "0",
+      "nb_visits_converted": "0",
+      "logo": "plugins/Morpheus/icons/dist/devices/unknown.png"
+    },
+    {
+      "label": "Tablet",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": "1",
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": "0",
+      "bounce_count": "1",
+      "nb_visits_converted": "0",
+      "segment": "deviceType==tablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/tablet.png"
+    },
+    {
+      "label": "Camera",
+      "nb_visits": 0,
+      "segment": "deviceType==camera",
+      "logo": "plugins/Morpheus/icons/dist/devices/camera.png"
+    },
+    {
+      "label": "Car browser",
+      "nb_visits": 0,
+      "segment": "deviceType==car+browser",
+      "logo": "plugins/Morpheus/icons/dist/devices/car_browser.png"
+    },
+    {
+      "label": "Console",
+      "nb_visits": 0,
+      "segment": "deviceType==console",
+      "logo": "plugins/Morpheus/icons/dist/devices/console.png"
+    },
+    {
+      "label": "Feature phone",
+      "nb_visits": 0,
+      "segment": "deviceType==feature+phone",
+      "logo": "plugins/Morpheus/icons/dist/devices/feature_phone.png"
+    },
+    {
+      "label": "Peripheral",
+      "nb_visits": 0,
+      "segment": "deviceType==peripheral",
+      "logo": "plugins/Morpheus/icons/dist/devices/peripheral.png"
+    },
+    {
+      "label": "Phablet",
+      "nb_visits": 0,
+      "segment": "deviceType==phablet",
+      "logo": "plugins/Morpheus/icons/dist/devices/phablet.png"
+    },
+    {
+      "label": "Portable media player",
+      "nb_visits": 0,
+      "segment": "deviceType==portable+media+player",
+      "logo": "plugins/Morpheus/icons/dist/devices/portable_media_player.png"
+    },
+    {
+      "label": "Smart display",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+display",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_display.png"
+    },
+    {
+      "label": "Smart speaker",
+      "nb_visits": 0,
+      "segment": "deviceType==smart+speaker",
+      "logo": "plugins/Morpheus/icons/dist/devices/smart_speaker.png"
+    },
+    {
+      "label": "Tv",
+      "nb_visits": 0,
+      "segment": "deviceType==tv",
+      "logo": "plugins/Morpheus/icons/dist/devices/tv.png"
+    },
+    {
+      "label": "Wearable",
+      "nb_visits": 0,
+      "segment": "deviceType==wearable",
+      "logo": "plugins/Morpheus/icons/dist/devices/wearable.png"
+    }
+  ]
+}

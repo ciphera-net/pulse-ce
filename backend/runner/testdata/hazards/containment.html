@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><title>containment</title>
+<style>
+ body{margin:0;font:16px/1.6 system-ui}
+ .head{height:300px;background:#eef;display:grid;place-items:center;font-size:32px}
+ /* An ABOVE-THE-FOLD section: never skipped, so anything that changes here is
+    pure collateral damage from the override. */
+ section{content-visibility:auto;contain-intrinsic-size:auto 600px;
+         height:600px;background:#fdf6ec;padding:20px}
+ .abs{position:absolute;top:0;left:20px;background:#c33;color:#fff;padding:6px}
+ .fix{position:fixed;top:0;right:20px;background:#36c;color:#fff;padding:6px}
+ .spill{position:absolute;top:560px;left:20px;width:300px;height:400px;background:#3a3}
+</style>
+<div class=head>Header</div>
+<section>
+  <div class=abs>ABS</div>
+  <div class=fix>FIXED</div>
+  <div class=spill>SPILLS PAST THE SECTION</div>
+  <p>Section content.</p>
+</section>
+<div style="height:400px;background:#f4f4f4"></div>

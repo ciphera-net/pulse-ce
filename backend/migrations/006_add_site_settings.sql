@@ -1,0 +1,6 @@
+-- * Add settings columns to sites table
+ALTER TABLE sites
+ADD COLUMN IF NOT EXISTS timezone TEXT DEFAULT 'UTC',
+ADD COLUMN IF NOT EXISTS is_public BOOLEAN DEFAULT FALSE,
+ADD COLUMN IF NOT EXISTS password_hash TEXT,
+ADD COLUMN IF NOT EXISTS excluded_paths TEXT[] DEFAULT '{}';

@@ -1,0 +1,8 @@
+status: 200
+
+path,pageviews
+/home,11
+/pricing,4
+/blog,4
+/about,3
+/signup,3

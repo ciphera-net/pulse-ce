@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"region","rows":[{"value":"Flanders","country":"BE","visitors":7,"pageviews":15},{"value":"Utrecht","country":"NL","visitors":4,"pageviews":7},{"value":"Bavaria","country":"DE","visitors":2,"pageviews":3}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

@@ -1,0 +1,3 @@
+status: 200
+
+{"site_id":"{{site}}","dimension":"language","range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"filters":[],"rows":[{"value":"nl","source":"visitor-supplied","visitors":7,"pageviews":15},{"value":"fr","source":"visitor-supplied","visitors":4,"pageviews":7},{"value":"de","source":"visitor-supplied","visitors":2,"pageviews":3}]}

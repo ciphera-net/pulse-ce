@@ -1,0 +1,19 @@
+{
+  "name": "pulse-lighthouse-runner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-run Lighthouse HTTP wrapper for Pulse PageSpeed. One request = one run; the Go checker orchestrates the median.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "export-descriptions": "node scripts/export-audit-descriptions.mjs"
+  },
+  "dependencies": {
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.7.0"
+  }
+}

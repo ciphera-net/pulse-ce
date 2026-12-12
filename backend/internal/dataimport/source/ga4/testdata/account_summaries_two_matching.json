@@ -1,0 +1,13 @@
+{
+  "accountSummaries": [
+    {
+      "name": "accountSummaries/300100100",
+      "account": "accounts/300100100",
+      "displayName": "Ciphera",
+      "propertySummaries": [
+        {"property": "properties/556606761", "displayName": "Ciphera Test", "propertyType": "PROPERTY_TYPE_ORDINARY", "parent": "accounts/300100100"},
+        {"property": "properties/444000444", "displayName": "Ciphera Test (old)", "propertyType": "PROPERTY_TYPE_ORDINARY", "parent": "accounts/300100100"}
+      ]
+    }
+  ]
+}

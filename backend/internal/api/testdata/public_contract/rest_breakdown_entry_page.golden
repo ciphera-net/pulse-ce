@@ -1,0 +1,3 @@
+status: 200
+
+{"data":{"dimension":"entry_page","rows":[{"value":"/home","visitors":10,"pageviews":10},{"value":"/blog","visitors":2,"pageviews":2},{"value":"/pricing","visitors":1,"pageviews":1}]},"meta":{"range":{"from":"2026-07-01","to":"2026-07-07","timezone":"Europe/Brussels"},"suppressed":false}}

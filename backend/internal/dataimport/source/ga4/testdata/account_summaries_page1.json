@@ -1,0 +1,14 @@
+{
+  "accountSummaries": [
+    {
+      "name": "accountSummaries/300100100",
+      "account": "accounts/300100100",
+      "displayName": "Ciphera",
+      "propertySummaries": [
+        {"property": "properties/556606761", "displayName": "Ciphera Test", "propertyType": "PROPERTY_TYPE_ORDINARY", "parent": "accounts/300100100"},
+        {"property": "properties/222000222", "displayName": "Ciphera App", "propertyType": "PROPERTY_TYPE_ORDINARY", "parent": "accounts/300100100"}
+      ]
+    }
+  ],
+  "nextPageToken": "AJbMfCx0-page-2"
+}

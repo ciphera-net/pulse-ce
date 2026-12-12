@@ -1,0 +1,14 @@
+-- Rollback for 173: drop the in-flight-refund record.
+--
+-- Safe to drop outright, unlike 171/172: nothing accounting-critical lives
+-- here. The creditnota remains the accounting record and is written by the
+-- webhook on settlement, independently of this table — dropping it loses only
+-- pulse's knowledge of refunds it has issued but not yet seen settle.
+--
+-- ⚠️ What you get back by dropping it is the 01-09-2026 defect: `refundable_cents`
+-- returns to charge − SUM(local credit notes), so Warden will again offer a
+-- Refund button on a payment with an unsettled refund already against it, and
+-- only Mollie will stop the second one — as a 502 that reads like an outage.
+-- Roll back the CODE with it, or the refundable arithmetic queries a table that
+-- is not there.
+DROP TABLE IF EXISTS refund_intents;

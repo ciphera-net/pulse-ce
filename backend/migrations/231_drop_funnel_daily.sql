@@ -1,0 +1,37 @@
+-- 231_drop_funnel_daily.sql: drop the retired Postgres funnel_daily (migration 209), the
+-- saved-funnel rollup (Phase 2 of an internal note;
+-- the lane's record is an internal note §11).
+--
+-- The saved-funnel stats, list and trends read their stored days from ClickHouse's
+-- pulse.funnel_daily (CH_READ_FUNNEL_ROLLUP on), which the funnels rollup writer writes inside its
+-- rollup transaction. The code that wrote and read this table — the writer's upsert and prune, the
+-- readers' Postgres leaf, the reset's DELETE and cmd/sync-funnel-daily-ch — went in the code PR
+-- that deployed BEFORE this migration (code first, then the drop: the #264 order), so no running
+-- pod names it when it goes.
+--
+-- The rollup_state rows of kind 'funnels' STAY: the kind is still registered, and they are what
+-- confirms a day to the readers, which now read that day from pulse.funnel_daily.
+--
+-- Measured on production before the drop (11-10-2026 11:4x UTC, standby, read only): 6,390 rows,
+-- 1,432 kB, owned by pulse_owner; no dependent view, rule, trigger or inbound foreign key; not in
+-- any publication (the CDC publication lists events and cerberus_session_holds). It has TWO
+-- outbound foreign keys, site_id → sites and funnel_id → funnels, both ON DELETE CASCADE, and both
+-- go with the table.
+--
+-- 🔴 LOCK. Dropping the REFERENCING side of a foreign key takes an ACCESS EXCLUSIVE lock on the
+-- REFERENCED table to remove the constraint's triggers there — here on BOTH `sites` and `funnels`.
+-- On 06-10-2026 a DROP behind a long reader held `sites` for 103 s and every request touching a
+-- site queued behind it. lock_timeout bounds that wait: if any session holds a lock on either table
+-- (a long read included) the migration gives up after 5 s, its transaction (cmd/migrate wraps each
+-- file in one) rolls back with nothing dropped, and the deploy fails visibly to be retried at a
+-- quieter moment — never a queue on sites or funnels. TestMigration231GivesUpOnABusySitesOrFunnelsTable
+-- holds a lock on each and proves it.
+--
+-- The rows are not kept here: every pre-drop backup holds them, and pulse.funnel_daily holds the
+-- same days (copied from this table on the rollout, then written by the writer). They are
+-- anonymous counts and durations (no visitor key, no path).
+-- rollback/231_rollback_drop_funnel_daily.sql recreates the EMPTY table with the definition it had
+-- (production's, read on the standby the day of this migration); nothing in the code reads it.
+SET LOCAL lock_timeout = '5s';
+
+DROP TABLE IF EXISTS funnel_daily;

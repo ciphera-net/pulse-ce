@@ -1,0 +1,22 @@
+-- 206_show_referrer_domains.sql — render referrers as the visitor's address, not a brand name
+-- (PULSE-171, decision: option A, "domain replaces name").
+--
+-- A single per-site boolean, DEFAULT FALSE. It is DISPLAY-ONLY: nothing collected or stored
+-- changes, and no write path reads this column — the Referrers card (components/dashboard/
+-- Sources.tsx) and the shared-dashboard equivalent are the only readers. Same class as
+-- 169_visitor_views_enabled: a switch that changes how an existing column is RENDERED, not what
+-- is written, sitting beside collect_page_paths/collect_referrers/... which govern collection.
+--
+-- WHY DEFAULT FALSE. Today's rendering (a brand name like "Google" via getReferrerDisplayName)
+-- is the behaviour every existing site has always seen; adding this column must not change any
+-- dashboard's output until its owner opts in. No org_audit_log row — unlike respect_dnt/
+-- respect_gpc (205, which change what a visitor's browser-sent signal is honoured) or
+-- visitor_views_enabled (169, which opens a new read surface), this is a pure presentation
+-- preference with no privacy or data-surface consequence, so it does not meet the bar the other
+-- two were held to.
+--
+-- NOT NULL + DEFAULT false is safe to add in place: Postgres 11+ stores the default in the
+-- catalogue rather than rewriting the table, so this does not take a long ACCESS EXCLUSIVE lock
+-- on sites (6 rows in production) or touch its much larger sibling, events.
+
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS show_referrer_domains BOOLEAN NOT NULL DEFAULT false;

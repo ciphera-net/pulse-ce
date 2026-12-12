@@ -1,0 +1,84 @@
+-- Hand-run build of idx_events_cerberus_verdict_site_session (migration 222) on a database whose
+-- `events` is too large for a plain CREATE INDEX: production, and any load-test-scale fixture.
+--
+-- WHY BY HAND. Same reasoning as migrations/manual/216_events_site_path_time_index.psql and
+-- migrations/manual/220_events_timestamp_variable_range_index.psql: a plain CREATE INDEX on the
+-- partitioned `events` takes a SHARE lock on the parent and on every partition for the whole
+-- build, blocking every ingest INSERT and every engagement UPDATE until it finishes. CREATE INDEX
+-- CONCURRENTLY cannot run inside cmd/migrate's per-file transaction, and PostgreSQL refuses
+-- CONCURRENTLY on a partitioned parent outright. The supported route is one CONCURRENTLY build per
+-- partition, a parent index created ON ONLY (an invalid placeholder), then an ATTACH of each
+-- partition's index; the parent turns valid when the last partition is attached. Migration 222's
+-- own CREATE INDEX IF NOT EXISTS then finds the valid index and does nothing, and its guard
+-- refuses to run at all on a large `events` while the index is missing or invalid.
+--
+-- RUN (from a host that can reach the primary; the file is idempotent, re-run it after any
+-- failure, e.g. a lock timeout in steps 2-3):
+--   kubectl -n apps exec -i <primary> -c postgres -- \
+--     psql -d pulse -v ON_ERROR_STOP=1 -X -f - < migrations/manual/222_events_cerberus_verdict_scope_index.psql
+--
+-- LOCKS. Step 1 takes SHARE UPDATE EXCLUSIVE per partition: reads and writes continue; it waits
+-- for transactions older than itself to finish (a long rollup-writer transaction only delays it).
+-- Steps 2 and 3 are catalogue-only but need a short lock on `events`; lock_timeout keeps them from
+-- queueing ingest behind a long transaction (on a timeout, re-run the file). Watch WAL and ingest
+-- latency while step 1 runs on the current month's partition — it is the only one under write load.
+--
+-- Expected duration: the index is partial (cerberus_verdict_id IS NOT NULL on essentially no
+-- rows), but the CONCURRENTLY build still scans the whole partition to find them, same shape as
+-- 124b's original idx_events_cerberus_verdict build. Each partition's build is independent of the
+-- others; run during low-ingest hours for the current month's partition if production width makes
+-- a single pass slow.
+
+\set ON_ERROR_STOP on
+\timing on
+
+-- 1. One CONCURRENTLY build per partition that does not have this index yet (oldest first; the
+--    current month's partition, the only one under write load, comes last).
+SET lock_timeout = 0;
+SELECT format(
+         'CREATE INDEX CONCURRENTLY IF NOT EXISTS %I ON %s (cerberus_verdict_id, site_id, session_id, "timestamp") '
+         'WHERE cerberus_verdict_id IS NOT NULL',
+         c.relname || '_verdict_site_session', c.oid::regclass)
+  FROM pg_inherits i
+  JOIN pg_class c ON c.oid = i.inhrelid
+ WHERE i.inhparent = 'public.events'::regclass
+ ORDER BY c.relname
+\gexec
+
+-- A CONCURRENTLY build that was interrupted leaves an INVALID index behind under the same name,
+-- and IF NOT EXISTS would then skip it forever. Stop here if any is invalid: drop it
+-- (DROP INDEX CONCURRENTLY <name>) and re-run this file.
+SELECT c.relname AS invalid_partition_index
+  FROM pg_index x JOIN pg_class c ON c.oid = x.indexrelid
+ WHERE c.relname LIKE 'events\_%\_verdict\_site\_session' AND NOT x.indisvalid;
+SELECT count(*) = 0 AS all_partition_indexes_valid
+  FROM pg_index x JOIN pg_class c ON c.oid = x.indexrelid
+ WHERE c.relname LIKE 'events\_%\_verdict\_site\_session' AND NOT x.indisvalid
+\gset
+\if :all_partition_indexes_valid
+\else
+  \echo 'STOP: an invalid partition index exists (listed above); drop it CONCURRENTLY and re-run'
+  \quit
+\endif
+
+-- 2. The parent index, ON ONLY: catalogue-only, invalid until step 3 attaches every partition.
+SET lock_timeout = '1s';
+CREATE INDEX IF NOT EXISTS idx_events_cerberus_verdict_site_session
+    ON ONLY events (cerberus_verdict_id, site_id, session_id, "timestamp")
+    WHERE cerberus_verdict_id IS NOT NULL;
+
+-- 3. Attach every partition index not yet attached to the parent.
+SELECT format('ALTER INDEX idx_events_cerberus_verdict_site_session ATTACH PARTITION %I', pi.relname)
+  FROM pg_inherits i
+  JOIN pg_class part ON part.oid = i.inhrelid
+  JOIN pg_class pi   ON pi.relname = part.relname || '_verdict_site_session'
+ WHERE i.inhparent = 'public.events'::regclass
+   AND NOT EXISTS (SELECT 1 FROM pg_inherits ii
+                    WHERE ii.inhrelid = pi.oid
+                      AND ii.inhparent = 'public.idx_events_cerberus_verdict_site_session'::regclass)
+ ORDER BY pi.relname
+\gexec
+
+-- 4. Must print t. If f, a partition is missing its index: re-run this file.
+SELECT indexrelid::regclass AS parent_index, indisvalid
+  FROM pg_index WHERE indexrelid = 'public.idx_events_cerberus_verdict_site_session'::regclass;

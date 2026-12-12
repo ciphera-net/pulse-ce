@@ -1,0 +1,10 @@
+{
+  "dataStreams": [
+    {
+      "name": "properties/222000222/dataStreams/99887766",
+      "type": "IOS_APP_DATA_STREAM",
+      "displayName": "iOS",
+      "iosAppStreamData": {"firebaseAppId": "1:1234:ios:abcd", "bundleId": "example.site.ios"}
+    }
+  ]
+}

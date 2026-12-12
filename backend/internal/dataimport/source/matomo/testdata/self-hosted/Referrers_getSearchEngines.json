@@ -1,0 +1,214 @@
+{
+  "2026-09-19": [
+    {
+      "label": "Bing",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 4,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 248,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Bing",
+      "url": "http://bing.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/bing.com.png",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-20": [
+    {
+      "label": "Facebook",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 230,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Facebook",
+      "url": "http://www.facebook.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/www.facebook.com.png",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-21": [],
+  "2026-09-22": [
+    {
+      "label": "Bing",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 2,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 125,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Bing",
+      "url": "http://bing.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/bing.com.png",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "Facebook",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 4,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 368,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Facebook",
+      "url": "http://www.facebook.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/www.facebook.com.png",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "Google",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 2,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 95,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Google",
+      "url": "http://google.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/google.com.png",
+      "idsubdatatable": 3
+    }
+  ],
+  "2026-09-23": [
+    {
+      "label": "Bing",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 2,
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": 0,
+      "bounce_count": 2,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Bing",
+      "url": "http://bing.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/bing.com.png",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "Facebook",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 1,
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": 0,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Facebook",
+      "url": "http://www.facebook.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/www.facebook.com.png",
+      "idsubdatatable": 2
+    }
+  ],
+  "2026-09-24": [
+    {
+      "label": "Facebook",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 2,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 104,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Facebook",
+      "url": "http://www.facebook.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/www.facebook.com.png",
+      "idsubdatatable": 1
+    },
+    {
+      "label": "Google",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 1,
+      "nb_users": 0,
+      "max_actions": 1,
+      "sum_visit_length": 0,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Google",
+      "url": "http://google.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/google.com.png",
+      "idsubdatatable": 2
+    }
+  ],
+  "2026-09-25": [
+    {
+      "label": "Google",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 3,
+      "sum_visit_length": 232,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Google",
+      "url": "http://google.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/google.com.png",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-26": [
+    {
+      "label": "Facebook",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 7,
+      "nb_users": 0,
+      "max_actions": 4,
+      "sum_visit_length": 606,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Facebook",
+      "url": "http://www.facebook.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/www.facebook.com.png",
+      "idsubdatatable": 2
+    },
+    {
+      "label": "Bing",
+      "nb_uniq_visitors": 1,
+      "nb_visits": 1,
+      "nb_actions": 2,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 114,
+      "bounce_count": 0,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Bing",
+      "url": "http://bing.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/bing.com.png",
+      "idsubdatatable": 1
+    }
+  ],
+  "2026-09-27": [
+    {
+      "label": "Bing",
+      "nb_uniq_visitors": 2,
+      "nb_visits": 2,
+      "nb_actions": 3,
+      "nb_users": 0,
+      "max_actions": 2,
+      "sum_visit_length": 2,
+      "bounce_count": 1,
+      "nb_visits_converted": 0,
+      "segment": "referrerType==search;referrerName==Bing",
+      "url": "http://bing.com",
+      "logo": "plugins/Morpheus/icons/dist/searchEngines/bing.com.png",
+      "idsubdatatable": 1
+    }
+  ]
+}
