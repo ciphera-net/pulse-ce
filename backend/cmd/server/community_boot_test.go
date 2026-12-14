@@ -33,7 +33,7 @@ const ceBootSecretKey = "ce-boot-secret-key-0123456789abcdef0123456789abcdef0123
 
 // communityBootEnv is everything the Community Edition documents for a server, and nothing else: the edition, the
 // three stores (ClickHouse with ONE login, the admin the ClickHouse image creates, as an install runs it), the one
-// address, and SECRET_KEY. None of Cloud's switches for its move to ClickHouse and no trace collector:
+// address, SECRET_KEY and SETUP_CODE (as setup.sh writes them). None of Cloud's switches for its move to ClickHouse and no trace collector:
 // TestCommunityBoot fails if one is added here.
 func communityBootEnv(pgURL, chAddr, chUser, chPassword, redisAddr string, port int) []string {
 	return []string{
@@ -42,8 +42,15 @@ func communityBootEnv(pgURL, chAddr, chUser, chPassword, redisAddr string, port 
 		"DATABASE_URL=" + pgURL, "REDIS_URL=redis://" + redisAddr + "/0",
 		"CLICKHOUSE_ADDR=" + chAddr, "CLICKHOUSE_USERNAME=" + chUser, "CLICKHOUSE_PASSWORD=" + chPassword,
 		"SECRET_KEY=" + ceBootSecretKey,
+		// * SETUP_CODE as setup.sh writes it: the first account then takes the code (review F1), the path this test
+		// * walks end to end. A server without it takes no code (the one-click templates since 14-12-2026), which
+		// * internal/ceauth's TestCommunitySetupCodeMatches and TestCommunitySetupWithoutACodeTakesNone cover.
+		"SETUP_CODE=" + ceBootSetupCodeSet,
 	}
 }
+
+// ceBootSetupCodeSet is the SETUP_CODE communityBootEnv sets, in setup.sh's form (32 hex characters).
+const ceBootSetupCodeSet = "c0ffee00c0ffee00c0ffee00c0ffee00"
 
 // ceBootCloudSwitches are what communityBootEnv must never carry: Cloud's switches for its move to ClickHouse
 // (internal/config/community.go, communityFixedSettings) and a trace collector.
@@ -250,9 +257,9 @@ func TestCommunityBoot(t *testing.T) {
 	// * The install's first person, through the edition's own accounts (internal/ceauth): the set-up, which takes the
 	// * setup code and works once, a refused password, and a sign-in whose address differs only in case.
 	// *
-	// * The setup code (review F1): communityBootEnv sets no SETUP_CODE, as an install made without setup.sh has none,
-	// * so the server made a code at its start and logged the address that carries it, the line the first run sends a
-	// * person to. Everything below takes the code from that line.
+	// * The setup code (review F1): communityBootEnv sets SETUP_CODE, as setup.sh does, so the server logged the address
+	// * that carries it, the line the first run sends a person to. Everything below takes the code from that line, which
+	// * must carry the code that was set.
 	setupCode := ceBootSetupCode(t, out)
 	withCode := map[string]string{ceauth.SetupCodeHeader: setupCode}
 	wrongCode := map[string]string{ceauth.SetupCodeHeader: strings.Repeat("0", len(setupCode))}
@@ -690,19 +697,21 @@ func ceBootSend(t *testing.T, out *syncBuffer, method, url, bearer, team string,
 }
 
 // ceBootSetupAddress finds the address the server logged at its start for the first account (internal/ceauth,
-// LogSetupAddress), on the dashboard's address and the first run's own page, with a code of 32 hex characters made at
-// this start because communityBootEnv sets no SETUP_CODE. The dashboard's address is FRONTEND_URL: an install derives
+// LogSetupAddress), on the dashboard's address and the first run's own page, with the code communityBootEnv set
+// (SETUP_CODE, 32 hex characters as setup.sh writes it). The dashboard's address is FRONTEND_URL: an install derives
 // it from PUBLIC_URL, and this test sets it to a host of its own (ce-boot-app.example), so the two cannot be mistaken
 // for each other. It waits a moment for the log to arrive through the pipe.
 var ceBootSetupAddress = regexp.MustCompile(`"msg":"setup: this server has no account yet\. Open this address to ` +
-	`create the first account\. SETUP_CODE is not set, so the code in it is new at each start",` +
-	`"address":"https://ce-boot-app\.example/login\?code=([0-9a-f]{32})"`)
+	`create the first account","address":"https://ce-boot-app\.example/login\?code=([0-9a-f]{32})"`)
 
-// ceBootSetupCode is the setup code in that address.
+// ceBootSetupCode is the setup code in that address, which must be the one communityBootEnv set.
 func ceBootSetupCode(t *testing.T, out *syncBuffer) string {
 	t.Helper()
 	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(100 * time.Millisecond) {
 		if m := ceBootSetupAddress.FindStringSubmatch(out.String()); m != nil {
+			if m[1] != ceBootSetupCodeSet {
+				t.Fatalf("the logged address carries the code %q, not the SETUP_CODE that was set", m[1])
+			}
 			return m[1]
 		}
 		if time.Now().After(deadline) {

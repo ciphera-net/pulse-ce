@@ -50,9 +50,9 @@ type Service struct {
 	// oneShot keeps a passkey prompt's state and the marks of spent password re-checks (oneshot.go).
 	oneShot *oneShot
 	opts    Options
-	// setupCode makes the first account (setupcode.go): SETUP_CODE, or one made at this start (setupCodeMade).
-	setupCode     string
-	setupCodeMade bool
+	// setupCode is the code the first account takes (setupcode.go): SETUP_CODE, or empty when it is not set, and then
+	// the first account takes none.
+	setupCode string
 }
 
 // Options are what the server hands the accounts beyond the stores and the keys.
@@ -90,13 +90,9 @@ func New(db func() *sql.DB, rdb redis.Cmdable, jwtSecret, issuer string, encrypt
 		slog.Error("ceauth: passkeys are off: the server's PUBLIC_URL does not make a WebAuthn relying party", "error", err)
 		rp = nil
 	}
-	setupCode, made := opts.SetupCode, false
-	if setupCode == "" {
-		setupCode, made = newSetupCode(), true
-	}
 	return &Service{store: &store{db: db}, rdb: rdb, secret: []byte(jwtSecret), issuer: issuer, encKey: encryptionKey,
 		limiter: newFailLimiter(rdb), now: time.Now, totpIssuer: totpIssuer, rp: rp, oneShot: newOneShot(rdb), opts: opts,
-		setupCode: setupCode, setupCodeMade: made}
+		setupCode: opts.SetupCode}
 }
 
 // UserExists answers whether an account with this id exists (internal/accounts.Directory).
@@ -206,8 +202,8 @@ func signInFailed(c *gin.Context) {
 }
 
 // SetupOpen reports whether the server has no account yet: the window in which the first person makes the account
-// that becomes the server's admin, with the setup code. The public site look-up answers only inside it, and only with
-// the code (cmd/server/community_sitelookup.go).
+// that becomes the server's admin, with the setup code when SETUP_CODE is set. The public site look-up answers only
+// inside it, and only with the code when one is set (cmd/server/community_sitelookup.go).
 func (s *Service) SetupOpen(ctx context.Context) (bool, error) {
 	n, err := s.store.countUsers(ctx)
 	return n == 0, err
@@ -237,7 +233,8 @@ type setupRequest struct {
 }
 
 // setup makes the first account, which becomes the server's admin. It works once: afterwards people join by invite.
-// It takes the setup code (setupcode.go) before anything else, so a call without it learns nothing from the answer.
+// When SETUP_CODE is set it takes the setup code (setupcode.go) before anything else, so a call without it learns
+// nothing from the answer.
 func (s *Service) setup(c *gin.Context) {
 	if !s.SetupCodeMatches(c.GetHeader(SetupCodeHeader)) {
 		slog.Warn("ceauth: a request to create the first account came without the right setup code; refused")

@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -19,13 +18,17 @@ func noDatabase() *sql.DB { return nil }
 
 const testSetupCode = "0123456789abcdef0123456789abcdef"
 
-// The setup code an install sets is the one that matches, whole and exactly; without one the service makes its own,
-// in setup.sh's form, new for each start.
+// The setup code an install sets is the one that matches, whole and exactly. Without one no code is required (
+// ruling, 14-12-2026: a one-click install's user only opens the address the platform gave the server): every call may
+// go on, and the address is the first run's page itself.
+//
+// MUST FAIL ON: a set code matched loosely (a prefix, another case, the empty string); a server without SETUP_CODE that
+// still asks for a code, or makes one of its own.
 func TestCommunitySetupCodeMatches(t *testing.T) {
 	s := New(noDatabase, nil, strings.Repeat("j", 48), "https://analytics.example.com", nil,
 		Options{AppURL: "https://analytics.example.com", SetupCode: testSetupCode})
-	if s.setupCodeMade {
-		t.Error("a code the install set is reported as made at this start")
+	if !s.SetupCodeRequired() {
+		t.Error("a server with SETUP_CODE set does not require it")
 	}
 	for given, want := range map[string]bool{
 		testSetupCode:                      true,
@@ -43,16 +46,39 @@ func TestCommunitySetupCodeMatches(t *testing.T) {
 		t.Errorf("SetupAddress() = %q, want %q (the first run's own address, as setup.sh prints it)", got, want)
 	}
 
-	made := New(noDatabase, nil, strings.Repeat("j", 48), "https://analytics.example.com", nil, Options{})
-	other := New(noDatabase, nil, strings.Repeat("j", 48), "https://analytics.example.com", nil, Options{})
-	if !made.setupCodeMade || !regexp.MustCompile(`^[0-9a-f]{32}$`).MatchString(made.setupCode) {
-		t.Fatalf("made code %q (made %v); want 32 hex characters made at this start", made.setupCode, made.setupCodeMade)
+	open := New(noDatabase, nil, strings.Repeat("j", 48), "https://analytics.example.com", nil,
+		Options{AppURL: "https://analytics.example.com"})
+	if open.SetupCodeRequired() || open.setupCode != "" {
+		t.Fatalf("without SETUP_CODE the server requires a code (%q)", open.setupCode)
 	}
-	if made.setupCode == other.setupCode {
-		t.Error("two starts made the same setup code")
+	for _, given := range []string{"", testSetupCode, "anything at all"} {
+		if !open.SetupCodeMatches(given) {
+			t.Errorf("without SETUP_CODE, SetupCodeMatches(%q) = false; want every first-run call to go on", given)
+		}
 	}
-	if made.SetupCodeMatches("") || !made.SetupCodeMatches(made.setupCode) {
-		t.Error("a made code must match itself and never the empty string")
+	if got, want := open.SetupAddress(), "https://analytics.example.com/login"; got != want {
+		t.Errorf("SetupAddress() without a code = %q, want %q (the first run's own page)", got, want)
+	}
+}
+
+// Without SETUP_CODE the first account's call goes on with no code at all, to its own checks: the bad address is
+// refused (400 invalid_email), still before any database read (the database here panics if reached).
+//
+// MUST FAIL ON: a server without SETUP_CODE refusing the first run with the setup-code sentence.
+func TestCommunitySetupWithoutACodeTakesNone(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	s := New(noDatabase, nil, strings.Repeat("j", 48), "https://analytics.example.com", nil,
+		Options{AppURL: "https://analytics.example.com"})
+	r := gin.New()
+	s.Mount(r.Group("/api/v1/auth"))
+	w := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/auth/setup",
+		strings.NewReader(`{"name":"A","email":"not an address","password":"a long enough password"}`))
+	req.Header.Set("Content-Type", "application/json")
+	r.ServeHTTP(w, req)
+	if w.Code != http.StatusBadRequest || !strings.Contains(w.Body.String(), `"invalid_email"`) {
+		t.Fatalf("POST /setup with no code and no SETUP_CODE: %d %s; want the address refused (400 invalid_email)",
+			w.Code, w.Body)
 	}
 }
 

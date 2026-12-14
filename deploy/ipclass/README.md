@@ -9,5 +9,5 @@ from X4BNet's lists_vpn (https://github.com/X4BNet/lists_vpn), licensed under th
 The list is shared under the Creative Commons Attribution-ShareAlike 4.0 International licence
 (https://creativecommons.org/licenses/by-sa/4.0/).
 
-This copy was built 2026-12-07T04:31:53Z. Each release carries the list that was current when it was made, and the image reads
+This copy was built 2026-12-14T04:18:39Z. Each release carries the list that was current when it was made, and the image reads
 it from /app/ipclass/prefixes.tsv.
