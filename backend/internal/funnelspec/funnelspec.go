@@ -66,12 +66,20 @@ func tooLong(s string, max int, fieldName string) string {
 	return ""
 }
 
-// Normalize trims the spaces around every step's value and every property filter's key and value, in
-// place. The editor checks the trimmed text but sends what was typed, so a pasted "/pricing " was stored
-// as it came and an exact step never matched. Create, update and the preview call it before Validate,
-// so an all-space value is refused as empty. A step's name is a label and is left as typed.
+// Normalize puts the steps in the form Validate and the store expect, in place. Create, update and the
+// preview call it before Validate.
+//
+//   - Each step's Order is its place in the list, 0, 1, 2, ... The order of a funnel's steps is their
+//     position, so a client does not have to repeat it: the dashboard's editor sends none, and until
+//     16-12-2026 only the preview numbered the steps, so every save from that editor was refused "steps
+//     must have sequential order" while its preview of the same steps passed.
+//   - The spaces around every step's value and every property filter's key and value are trimmed. The
+//     editor checks the trimmed text but sends what was typed, so a pasted "/pricing " was stored as it
+//     came and an exact step never matched; an all-space value is then refused as empty. A step's name is
+//     a label and is left as typed.
 func Normalize(steps []database.FunnelStep) {
 	for i := range steps {
+		steps[i].Order = i
 		steps[i].Value = strings.TrimSpace(steps[i].Value)
 		for j := range steps[i].PropertyFilters {
 			pf := &steps[i].PropertyFilters[j]

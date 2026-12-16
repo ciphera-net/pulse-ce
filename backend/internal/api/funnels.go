@@ -509,9 +509,6 @@ func PreviewFunnelHandler(db *database.Client) gin.HandlerFunc {
 			BadRequest(c, "at least one step is required")
 			return
 		}
-		for i := range req.Steps {
-			req.Steps[i].Order = i
-		}
 		// * Preview deliberately allows a single step — it runs while the user
 		// * is still composing; only create/update enforce MinFunnelSteps.
 		funnelspec.Normalize(req.Steps)

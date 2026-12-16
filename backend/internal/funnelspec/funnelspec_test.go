@@ -1,6 +1,7 @@
 package funnelspec
 
 import (
+	"encoding/json"
 	"strconv"
 	"strings"
 	"testing"
@@ -348,5 +349,41 @@ func TestNormalizeTrimsValuesAndPropertyFilters(t *testing.T) {
 	Normalize(blank)
 	if got := Validate(blank); got != "steps[1].value is required" {
 		t.Errorf("an all-space value: got %q, want it refused as empty", got)
+	}
+}
+
+// The order of a funnel's steps is their place in the list (16-12-2026). The dashboard's editor sends its steps
+// without an order, and only the preview numbered them, so every save from that editor was refused "steps must have
+// sequential order" while its preview of the same steps passed. Normalize numbers them, for create, update and the
+// preview alike.
+//
+// MUTATION CHECK: drop the `steps[i].Order = i` line from Normalize and this test fails.
+func TestNormalizeNumbersStepsByTheirPlace(t *testing.T) {
+	// The editor's body, as the dashboard sends it: no "order" on any step.
+	body := `[{"name":"Pricing","category":"page","type":"exact","value":"/pricing"},` +
+		`{"name":"Signed up","category":"event","type":"exact","value":"signup"},` +
+		`{"name":"Docs","type":"contains","value":"/docs/"}]`
+	var sent []database.FunnelStep
+	if err := json.Unmarshal([]byte(body), &sent); err != nil {
+		t.Fatal(err)
+	}
+	if Validate(sent) == "" {
+		t.Fatal("the body passed Validate before Normalize: this test no longer shows the fault it guards")
+	}
+	Normalize(sent)
+	for i, s := range sent {
+		if s.Order != i {
+			t.Errorf("step %d: order %d, want %d", i, s.Order, i)
+		}
+	}
+	if got := Validate(sent); got != "" {
+		t.Errorf("Validate after Normalize: %q, want the steps accepted", got)
+	}
+
+	// Orders that disagree with the list give way to it: the list is the order.
+	carried := []database.FunnelStep{pageStep(7, "/b"), pageStep(7, "/a")}
+	Normalize(carried)
+	if carried[0].Order != 0 || carried[1].Order != 1 || carried[0].Value != "/b" {
+		t.Errorf("carried steps %+v, want /b at 0 and /a at 1", carried)
 	}
 }

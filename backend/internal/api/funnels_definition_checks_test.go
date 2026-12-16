@@ -21,7 +21,10 @@ import (
 //     check let through and every read of the funnel then failed on, is refused with a 400 naming the step;
 //   - property filters on a page step are refused (the engine never reads them there);
 //   - spaces around a step's value and a property filter's key and value are trimmed before the checks and the save,
-//     so a pasted " / " is stored as "/" and an exact step matches.
+//     so a pasted " / " is stored as "/" and an exact step matches;
+//   - a step's order is its place in the list: the dashboard's editor sends none, and until 16-12-2026 create and
+//     update refused such a save 400 ("steps must have sequential order") while the preview, which numbered the steps,
+//     passed.
 //
 // A live database is required: the handlers check the site first.
 func TestFunnelDefinitionChecksAtCreateUpdateAndPreview(t *testing.T) {
@@ -90,4 +93,29 @@ func TestFunnelDefinitionChecksAtCreateUpdateAndPreview(t *testing.T) {
 		"steps[1].value is not a valid regular expression")
 	refused("update to an all-space value", send(http.MethodPut, "/funnels/"+created.ID, map[string]any{"name": "Padded", "steps": []step{
 		home, {"order": 1, "name": "Blank", "value": "   ", "type": "contains"}}}), "steps[1].value is required")
+
+	// Steps without an order, as the dashboard's editor sends them: create and update take the order from the list.
+	unnumbered := []step{{"name": "Home", "value": "/", "type": "exact"}, {"name": "Signup", "value": "signup", "category": "event"}}
+	w = send(http.MethodPost, "/funnels", map[string]any{"name": "Unnumbered", "steps": unnumbered})
+	if w.Code != http.StatusCreated {
+		t.Fatalf("create with steps that carry no order: %d %s, want 201", w.Code, w.Body.String())
+	}
+	var made database.Funnel
+	if err := json.Unmarshal(w.Body.Bytes(), &made); err != nil {
+		t.Fatal(err)
+	}
+	if stored, err := db.GetFunnelByID(context.Background(), made.ID, site.ID); err != nil {
+		t.Fatal(err)
+	} else if s := stored.Steps; len(s) != 2 || s[0].Order != 0 || s[1].Order != 1 || s[0].Value != "/" {
+		t.Errorf("stored steps %+v, want / at 0 and signup at 1", s)
+	}
+	w = send(http.MethodPut, "/funnels/"+made.ID, map[string]any{"name": "Unnumbered", "steps": []step{unnumbered[1], unnumbered[0]}})
+	if w.Code != http.StatusOK {
+		t.Fatalf("update with steps that carry no order: %d %s, want 200", w.Code, w.Body.String())
+	}
+	if stored, err := db.GetFunnelByID(context.Background(), made.ID, site.ID); err != nil {
+		t.Fatal(err)
+	} else if s := stored.Steps; len(s) != 2 || s[0].Order != 0 || s[1].Order != 1 || s[0].Value != "signup" {
+		t.Errorf("stored steps after the swap %+v, want signup at 0 and / at 1", s)
+	}
 }
